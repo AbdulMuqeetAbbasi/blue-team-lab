@@ -196,7 +196,7 @@
   },
   {
    "id": 14,
-   "name": "Passwords are taken from LSASS memory",
+   "name": "Password hashes are dumped by code injected into LSASS",
    "before": {
     "level": 12,
     "rule": 92403

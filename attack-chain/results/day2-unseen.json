@@ -1,0 +1,342 @@
+{
+ "recording": {
+  "file": "apt29_evals_day2_manual.zip",
+  "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/apt29/day2/apt29_evals_day2_manual.zip",
+  "sha256": "377f8cba5db95a453a3ee8bd19f493efafc23724541482a4da99da28ee4665f9",
+  "events": 587286
+ },
+ "image": "wazuh/wazuh-manager:4.14.1",
+ "date": "2026-12-29",
+ "sha256": {
+  "office-powershell.xml": "27f9efec2b02cd814f4676e74c2d041d2db65bff59276f5ac113d2cbf43f3e61",
+  "tuning.xml": "ce1e68258fec73f1af2a5dd4474e36583cf6a6bad383484d472e414e9bef2705",
+  "intrusion.xml": "e73f5d46a6170901f37ca50c449730ab3867f0df78b4ad550b374c276c5fad17",
+  "ad-attacks.xml": "d4cf48709b5b97504db6de7149da01f7c3cc0fda26ae1e17e169411ff8fa5d7f"
+ },
+ "before": {
+  "alerts": 9565,
+  "high": 5906,
+  "high_attack": 58,
+  "high_other": 5848,
+  "high_other_by_rule": {
+   "92151": 2,
+   "92403": 1,
+   "92900": 4,
+   "92910": 5841
+  },
+  "steps_high": 8
+ },
+ "after": {
+  "alerts": 9566,
+  "high": 435,
+  "high_attack": 56,
+  "high_other": 379,
+  "high_other_by_rule": {
+   "92151": 2,
+   "92910": 377
+  },
+  "steps_high": 8
+ },
+ "steps": [
+  {
+   "id": 1,
+   "name": "A shortcut starts PowerShell code hidden inside a web page file",
+   "before": {
+    "level": 4,
+    "rule": 91837
+   },
+   "after": {
+    "level": 4,
+    "rule": 91837
+   }
+  },
+  {
+   "id": 2,
+   "name": "The code checks that it is not in an analyst's virtual machine",
+   "before": {
+    "level": 4,
+    "rule": 91838
+   },
+   "after": {
+    "level": 4,
+    "rule": 91838
+   }
+  },
+  {
+   "id": 3,
+   "name": "A malicious library is unpacked with certutil",
+   "before": {
+    "level": 6,
+    "rule": 92073
+   },
+   "after": {
+    "level": 6,
+    "rule": 92073
+   }
+  },
+  {
+   "id": 4,
+   "name": "The library is set to start at every sign-in",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 5,
+   "name": "PowerShell keeps calling the attacker over HTTPS",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 6,
+   "name": "The library gets a false file date",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 7,
+   "name": "Antivirus and installed programs are listed",
+   "before": {
+    "level": 6,
+    "rule": 91835
+   },
+   "after": {
+    "level": 6,
+    "rule": 91835
+   }
+  },
+  {
+   "id": 8,
+   "name": "Computer, domain, user and running programs are listed",
+   "before": {
+    "level": 4,
+    "rule": 91829
+   },
+   "after": {
+    "level": 4,
+    "rule": 91829
+   }
+  },
+  {
+   "id": 9,
+   "name": "The registry is prepared to skip the admin prompt (UAC)",
+   "before": {
+    "level": 12,
+    "rule": 92306
+   },
+   "after": {
+    "level": 14,
+    "rule": 100216
+   }
+  },
+  {
+   "id": 10,
+   "name": "PowerShell starts with admin rights, without a prompt",
+   "before": {
+    "level": 14,
+    "rule": 92062
+   },
+   "after": {
+    "level": 14,
+    "rule": 92062
+   }
+  },
+  {
+   "id": 11,
+   "name": "A password tool is hidden in WMI and downloaded",
+   "before": {
+    "level": 12,
+    "rule": 92071
+   },
+   "after": {
+    "level": 12,
+    "rule": 92071
+   }
+  },
+  {
+   "id": 12,
+   "name": "Passwords are taken from LSASS memory",
+   "before": {
+    "level": 12,
+    "rule": 92900
+   },
+   "after": {
+    "level": 12,
+    "rule": 92900
+   }
+  },
+  {
+   "id": 13,
+   "name": "A WMI event is set to run hidden PowerShell",
+   "before": {
+    "level": 14,
+    "rule": 89502
+   },
+   "after": {
+    "level": 14,
+    "rule": 89502
+   }
+  },
+  {
+   "id": 14,
+   "name": "The domain controller and user IDs are looked up",
+   "before": {
+    "level": 6,
+    "rule": 92103
+   },
+   "after": {
+    "level": 6,
+    "rule": 92103
+   }
+  },
+  {
+   "id": 15,
+   "name": "The attacker enters the domain controller with a stolen password",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 16,
+   "name": "The password tool is copied to the domain controller",
+   "before": {
+    "level": 6,
+    "rule": 92220
+   },
+   "after": {
+    "level": 6,
+    "rule": 92220
+   }
+  },
+  {
+   "id": 17,
+   "name": "The domain's master key (krbtgt) is stolen",
+   "before": {
+    "level": 12,
+    "rule": 92403
+   },
+   "after": {
+    "level": 12,
+    "rule": 100210
+   }
+  },
+  {
+   "id": 18,
+   "name": "The mailbox is read through Outlook",
+   "before": {
+    "level": 10,
+    "rule": 91845
+   },
+   "after": {
+    "level": 10,
+    "rule": 91845
+   }
+  },
+  {
+   "id": 19,
+   "name": "Files are copied together and zipped",
+   "before": {
+    "level": 10,
+    "rule": 91846
+   },
+   "after": {
+    "level": 10,
+    "rule": 91846
+   }
+  },
+  {
+   "id": 20,
+   "name": "The archive is sent to a private OneDrive",
+   "before": {
+    "level": 12,
+    "rule": 92038
+   },
+   "after": {
+    "level": 12,
+    "rule": 92038
+   }
+  },
+  {
+   "id": 21,
+   "name": "Files are wiped by a tool that runs only in memory",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 22,
+   "name": "After a restart, WMI starts the hidden PowerShell as SYSTEM",
+   "before": {
+    "level": 6,
+    "rule": 92070
+   },
+   "after": {
+    "level": 6,
+    "rule": 92070
+   }
+  },
+  {
+   "id": 23,
+   "name": "At sign-in the library starts and calls the attacker",
+   "before": {
+    "level": 6,
+    "rule": 92076
+   },
+   "after": {
+    "level": 6,
+    "rule": 92076
+   }
+  },
+  {
+   "id": 24,
+   "name": "A golden ticket is forged with the stolen key",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 25,
+   "name": "A new account is created on another computer",
+   "before": {
+    "level": 12,
+    "rule": 92040
+   },
+   "after": {
+    "level": 12,
+    "rule": 92040
+   }
+  }
+ ]
+}

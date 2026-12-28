@@ -147,8 +147,8 @@
    "id": 14,
    "time": "03:05:16",
    "computer": "SCRANTON",
-   "name": "Passwords are taken from LSASS memory",
-   "attack": ["T1003.001"],
+   "name": "Password hashes are dumped by code injected into LSASS",
+   "attack": ["T1003.002", "T1055"],
    "evidence": [
     ["SCRANTON", "Microsoft-Windows-Sysmon/Operational", 364599],
     ["SCRANTON", "Microsoft-Windows-Sysmon/Operational", 364600],
