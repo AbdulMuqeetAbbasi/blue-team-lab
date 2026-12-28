@@ -1,7 +1,8 @@
 """Test every rule in this repository in a real Wazuh server. Needs Docker and Python 3, nothing else.
 
   python attack-chain/run.py tests                   written events: does the right rule answer, and do harmless look-alikes stay quiet?
-  python attack-chain/run.py replay RECORDING.zip    the whole recorded attack, first with Wazuh's own rules, then with these added
+  python attack-chain/run.py replay day1 FILE.zip    a whole recorded attack, first with Wazuh's own rules, then with these added
+  python attack-chain/run.py replay day2 FILE.zip    a second attack, recorded on another day
   add --check                                        compare with the saved results instead of saving new ones (GitHub Actions does this)
 
 Results are saved in attack-chain/results/.
@@ -79,13 +80,13 @@ def tests(check):
                         'events': len(cases), 'harmless': harmless, 'results': results}, check)
 
 
-def attack_events(events, steps):
+def attack_events(events, steps, programs):
     """Events that belong to the attack: everything the attacker's programs did, plus the listed evidence of each step."""
-    first = re.compile(r'3aka3\.scr|\\(PSEXESVC|javamtsup|hostui|wsmprovhost)\.exe|\\hostui\.bat|davclnt\.dll', re.I)
+    first = re.compile(programs, re.I)
     processes, numbers, keys = set(), set(), {tuple(item) for step in steps for item in step['evidence']}
     starts = sorted((e for e in events if e['EventID'] == 1 and e.get('UtcTime')), key=lambda e: e['UtcTime'])
     for e in starts:
-        if e['ParentProcessGuid'] in processes or first.search(e['Image'] + ' ' + e['CommandLine']):
+        if e['ParentProcessGuid'] in processes or first.search(' '.join((e['Image'], e['ParentImage'], recording.text(e['CommandLine'])))):
             processes.add(e['ProcessGuid'])
             numbers.add((e['Hostname'], str(e['ProcessId'])))
     for e in events:
@@ -95,16 +96,17 @@ def attack_events(events, steps):
     return keys
 
 
-def replay(path, check):
-    steps = json.loads((HERE / 'attack-steps.json').read_text(encoding='utf-8'))['steps']
+def replay(day, path, check):
+    plan = json.loads((HERE / day / 'steps.json').read_text(encoding='utf-8'))
+    steps, sha256 = plan['steps'], plan['recording']['sha256']
     fields = {'EventID', 'UtcTime', 'Hostname', 'Channel', 'RecordNumber', 'ParentProcessGuid', 'ProcessGuid', 'SourceProcessGUID',
-              'SourceProcessGuid', 'Image', 'CommandLine', 'ProcessId', 'ExecutionProcessID'}
-    attack = attack_events([{k: v for k, v in e.items() if k in fields} for e in recording.read(path)], steps)
-    result = {'recording': {'file': 'apt29_evals_day1_manual.zip', 'sha256': recording.SHA256}, 'image': wazuh_lab.IMAGE,
+              'SourceProcessGuid', 'Image', 'ParentImage', 'CommandLine', 'ProcessId', 'ExecutionProcessID'}
+    attack = attack_events([{k: v for k, v in e.items() if k in fields} for e in recording.read(path, sha256)], steps, plan['programs'])
+    result = {'recording': plan['recording'], 'image': wazuh_lab.IMAGE,
               'date': time.strftime('%Y-%m-%d'), 'sha256': {p.name: sha(p) for p in RULES}}
     best = {}
     for name, rules in (('before', []), ('after', RULES)):
-        counts, alerts = wazuh_lab.run((recording.message(e) for e in recording.read(path)), rules)
+        counts, alerts = wazuh_lab.run((recording.message(e) for e in recording.read(path, sha256)), rules)
         result['recording']['events'] = counts['sent']
         found, high, noise = {}, collections.Counter(), collections.Counter()
         for alert in alerts:
@@ -132,14 +134,14 @@ def replay(path, check):
     for name in ('before', 'after'):
         result[name]['steps_high'] = sum(row[name]['level'] >= HIGH for row in result['steps'])
         print(f"{name:6} {result[name]['steps_high']} of {len(steps)} attack steps raise a high-priority alert")
-    save('replay.json', result, check)
+    save(f'{day}.json', result, check)
 
 
 if __name__ == '__main__':
     words = [word for word in sys.argv[1:] if word != '--check']
     if words[:1] == ['tests'] and len(words) == 1:
         tests('--check' in sys.argv)
-    elif words[:1] == ['replay'] and len(words) == 2:
-        replay(words[1], '--check' in sys.argv)
+    elif words[:1] == ['replay'] and len(words) == 3 and words[1] in ('day1', 'day2'):
+        replay(words[1], words[2], '--check' in sys.argv)
     else:
         sys.exit(__doc__)

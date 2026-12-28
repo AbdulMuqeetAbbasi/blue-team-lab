@@ -1,8 +1,7 @@
-"""Turn the public APT29 day 1 recording back into the events a Windows agent would send.
+"""Turn the public APT29 recordings back into the events a Windows agent would send.
 
-The recording is apt29_evals_day1_manual.zip from OTRF Security-Datasets (MIT licence):
-https://github.com/OTRF/Security-Datasets/tree/master/datasets/compound/apt29/day1
-It is not copied into this repository. The checksum makes sure everybody tests the same file.
+They come from OTRF Security-Datasets (MIT licence): https://github.com/OTRF/Security-Datasets
+They are not copied into this repository. The checksum makes sure everybody tests the same file.
 """
 import hashlib
 import html
@@ -16,7 +15,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 from wazuh_lab import event_xml  # noqa: E402
 
-SHA256 = '98a073140860560d70080ace9142961be4f64b4862bae892d62d0f254d0fdbe5'
 # Fields the log collector added. Everything else belongs to the event itself.
 COLLECTOR = {'@timestamp', '@version', 'host', 'port', 'tags', 'AccountName', 'AccountType', 'ActivityID', 'Category', 'Channel', 'Domain',
              'EventID', 'EventReceivedTime', 'EventTime', 'EventType', 'ExecutionProcessID', 'Hostname', 'Keywords', 'Message', 'Opcode',
@@ -31,9 +29,9 @@ def text(value):
     return value.replace('\u00e2\u20ac\u00ae', '\u202e')  # the right-to-left override in the payload's file name
 
 
-def read(path):
+def read(path, sha256):
     data = Path(path).read_bytes()
-    if hashlib.sha256(data).hexdigest() != SHA256:
+    if hashlib.sha256(data).hexdigest() != sha256:
         sys.exit(f'{path} is not the recording these results were made with (checksum differs).')
     with zipfile.ZipFile(path) as archive:
         name = next(n for n in archive.namelist() if n.endswith('.json'))

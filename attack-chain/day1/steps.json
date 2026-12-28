@@ -1,5 +1,11 @@
 {
- "note": "The steps of the attack in the public APT29 day 1 recording, read from the events themselves. Times are UTC on 2 May 2020. Evidence is computer, log and record number, so anybody can look the event up in the recording.",
+ "note": "Read from the events themselves. Times are UTC on 2 May 2020. Evidence is computer, log and record number, so anybody can look the event up in the recording. \"programs\" finds the attacker's programs; everything they start counts as attack activity.",
+ "recording": {
+  "file": "apt29_evals_day1_manual.zip",
+  "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/apt29/day1/apt29_evals_day1_manual.zip",
+  "sha256": "98a073140860560d70080ace9142961be4f64b4862bae892d62d0f254d0fdbe5"
+ },
+ "programs": "3aka3\\.scr|\\\\(PSEXESVC|javamtsup|hostui|wsmprovhost)\\.exe|\\\\hostui\\.bat|davclnt\\.dll",
  "steps": [
   {
    "id": 1,
