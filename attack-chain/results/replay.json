@@ -1,0 +1,366 @@
+{
+ "recording": {
+  "file": "apt29_evals_day1_manual.zip",
+  "sha256": "98a073140860560d70080ace9142961be4f64b4862bae892d62d0f254d0fdbe5",
+  "events": 196081
+ },
+ "image": "wazuh/wazuh-manager:4.14.1",
+ "date": "2026-12-29",
+ "sha256": {
+  "office-powershell.xml": "27f9efec2b02cd814f4676e74c2d041d2db65bff59276f5ac113d2cbf43f3e61",
+  "tuning.xml": "ce1e68258fec73f1af2a5dd4474e36583cf6a6bad383484d472e414e9bef2705",
+  "intrusion.xml": "e73f5d46a6170901f37ca50c449730ab3867f0df78b4ad550b374c276c5fad17",
+  "ad-attacks.xml": "d4cf48709b5b97504db6de7149da01f7c3cc0fda26ae1e17e169411ff8fa5d7f"
+ },
+ "before": {
+  "alerts": 4575,
+  "high": 2099,
+  "high_attack": 92,
+  "high_other": 2007,
+  "high_other_by_rule": {
+   "92151": 2,
+   "92213": 1,
+   "92403": 1,
+   "92900": 2,
+   "92910": 2001
+  },
+  "steps_high": 13
+ },
+ "after": {
+  "alerts": 4939,
+  "high": 120,
+  "high_attack": 113,
+  "high_other": 7,
+  "high_other_by_rule": {
+   "92151": 2,
+   "92910": 5
+  },
+  "steps_high": 23
+ },
+ "steps": [
+  {
+   "id": 1,
+   "name": "A disguised program is opened as if it were a document",
+   "before": {
+    "level": 15,
+    "rule": 92064
+   },
+   "after": {
+    "level": 15,
+    "rule": 92064
+   }
+  },
+  {
+   "id": 2,
+   "name": "It connects to the attacker on an unusual port (1234)",
+   "before": {
+    "level": 15,
+    "rule": 92104
+   },
+   "after": {
+    "level": 15,
+    "rule": 92104
+   }
+  },
+  {
+   "id": 3,
+   "name": "It opens a command shell and PowerShell",
+   "before": {
+    "level": 15,
+    "rule": 92060
+   },
+   "after": {
+    "level": 15,
+    "rule": 92060
+   }
+  },
+  {
+   "id": 4,
+   "name": "Documents are collected into Draft.Zip",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 0,
+    "rule": null
+   }
+  },
+  {
+   "id": 5,
+   "name": "The registry is prepared to skip the admin prompt (UAC)",
+   "before": {
+    "level": 12,
+    "rule": 92305
+   },
+   "after": {
+    "level": 12,
+    "rule": 92305
+   }
+  },
+  {
+   "id": 6,
+   "name": "PowerShell starts with admin rights, without a prompt",
+   "before": {
+    "level": 14,
+    "rule": 92062
+   },
+   "after": {
+    "level": 14,
+    "rule": 92062
+   }
+  },
+  {
+   "id": 7,
+   "name": "A tool kit is downloaded",
+   "before": {
+    "level": 14,
+    "rule": 92212
+   },
+   "after": {
+    "level": 14,
+    "rule": 92212
+   }
+  },
+  {
+   "id": 8,
+   "name": "Files are wiped with SDelete",
+   "before": {
+    "level": 6,
+    "rule": 92063
+   },
+   "after": {
+    "level": 12,
+    "rule": 100219
+   }
+  },
+  {
+   "id": 9,
+   "name": "A fake Java service is installed",
+   "before": {
+    "level": 5,
+    "rule": 61138
+   },
+   "after": {
+    "level": 5,
+    "rule": 61138
+   }
+  },
+  {
+   "id": 10,
+   "name": "An encoded command is hidden in the registry",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 14,
+    "rule": 100216
+   }
+  },
+  {
+   "id": 11,
+   "name": "A shortcut is placed in the startup folder",
+   "before": {
+    "level": 14,
+    "rule": 92226
+   },
+   "after": {
+    "level": 14,
+    "rule": 92226
+   }
+  },
+  {
+   "id": 12,
+   "name": "A fake accesschk.exe collects saved passwords",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 13,
+    "rule": 100218
+   }
+  },
+  {
+   "id": 13,
+   "name": "A private key is exported",
+   "before": {
+    "level": 6,
+    "rule": 92224
+   },
+   "after": {
+    "level": 12,
+    "rule": 100212
+   }
+  },
+  {
+   "id": 14,
+   "name": "Passwords are taken from LSASS memory",
+   "before": {
+    "level": 12,
+    "rule": 92403
+   },
+   "after": {
+    "level": 14,
+    "rule": 100211
+   }
+  },
+  {
+   "id": 15,
+   "name": "The screen is recorded",
+   "before": {
+    "level": 14,
+    "rule": 91803
+   },
+   "after": {
+    "level": 14,
+    "rule": 91803
+   }
+  },
+  {
+   "id": 16,
+   "name": "The clipboard is read",
+   "before": {
+    "level": 4,
+    "rule": 91824
+   },
+   "after": {
+    "level": 8,
+    "rule": 100214
+   }
+  },
+  {
+   "id": 17,
+   "name": "Keystrokes are recorded",
+   "before": {
+    "level": 4,
+    "rule": 91815
+   },
+   "after": {
+    "level": 14,
+    "rule": 100213
+   }
+  },
+  {
+   "id": 18,
+   "name": "Files are packed into OfficeSupplies.7z",
+   "before": {
+    "level": 14,
+    "rule": 92212
+   },
+   "after": {
+    "level": 14,
+    "rule": 92212
+   }
+  },
+  {
+   "id": 19,
+   "name": "The archive leaves through a web folder (WebDAV)",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 13,
+    "rule": 100226
+   }
+  },
+  {
+   "id": 20,
+   "name": "The domain is searched for other computers",
+   "before": {
+    "level": 6,
+    "rule": 92103
+   },
+   "after": {
+    "level": 6,
+    "rule": 92103
+   }
+  },
+  {
+   "id": 21,
+   "name": "PowerShell runs remotely on a second computer",
+   "before": {
+    "level": 14,
+    "rule": 91823
+   },
+   "after": {
+    "level": 14,
+    "rule": 91823
+   }
+  },
+  {
+   "id": 22,
+   "name": "PsExec starts the attacker's program there",
+   "before": {
+    "level": 12,
+    "rule": 92650
+   },
+   "after": {
+    "level": 13,
+    "rule": 100221
+   }
+  },
+  {
+   "id": 23,
+   "name": "That program calls the attacker again and again",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 13,
+    "rule": 100224
+   }
+  },
+  {
+   "id": 24,
+   "name": "Files are packed with a password",
+   "before": {
+    "level": 6,
+    "rule": 92067
+   },
+   "after": {
+    "level": 12,
+    "rule": 100225
+   }
+  },
+  {
+   "id": 25,
+   "name": "Files are wiped again",
+   "before": {
+    "level": 6,
+    "rule": 92063
+   },
+   "after": {
+    "level": 12,
+    "rule": 100219
+   }
+  },
+  {
+   "id": 26,
+   "name": "After a restart, the fake Java service runs by itself",
+   "before": {
+    "level": 0,
+    "rule": null
+   },
+   "after": {
+    "level": 12,
+    "rule": 100215
+   }
+  },
+  {
+   "id": 27,
+   "name": "At the next sign-in, the hidden registry command runs",
+   "before": {
+    "level": 12,
+    "rule": 92057
+   },
+   "after": {
+    "level": 13,
+    "rule": 100217
+   }
+  }
+ ]
+}

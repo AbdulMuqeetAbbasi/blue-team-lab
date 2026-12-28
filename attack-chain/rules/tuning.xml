@@ -1,0 +1,44 @@
+<!--
+  Noise: Wazuh's own rules that fire on normal Windows behaviour. Each rule here lowers one exact, explained
+  case to level 3. The event stays searchable, it just stops paging anybody. Everything else keeps its level.
+-->
+<group name="windows,sysmon,blue_team_lab,tuning,">
+
+  <!-- Windows services open Explorer all day. Still loud: any other program, full access rights,
+       or a call that comes from memory instead of a file (UNKNOWN), which is what injected code looks like. -->
+  <rule id="100200" level="3">
+    <if_sid>92910</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^c:\\+windows\\+system32\\+(svchost|runtimebroker|searchindexer|smartscreen|ctfmon|sppsvc)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2" negate="yes">(?i)^0x1f</field>
+    <field name="win.eventdata.callTrace" type="pcre2" negate="yes">UNKNOWN</field>
+    <options>no_full_log</options>
+    <description>Normal: Windows service opened Explorer with limited rights ($(win.eventdata.sourceImage))</description>
+  </rule>
+
+  <!-- csrss.exe starts CtrlRoutine in other processes to deliver a shutdown or Ctrl+C signal. -->
+  <rule id="100201" level="3">
+    <if_sid>92403</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^c:\\+windows\\+system32\\+csrss\.exe$</field>
+    <field name="win.eventdata.startFunction">^CtrlRoutine$</field>
+    <options>no_full_log</options>
+    <description>Normal: csrss.exe signalled LSASS (CtrlRoutine), as it does at shutdown</description>
+  </rule>
+
+  <!-- Rule 92900 looks for the text 0x1010 anywhere, so it also matches 0x101001, which cannot read memory. -->
+  <rule id="100202" level="3">
+    <if_sid>92900</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^c:\\+windows\\+system32\\+svchost\.exe$</field>
+    <field name="win.eventdata.grantedAccess">^0x101001$</field>
+    <options>no_full_log</options>
+    <description>Normal: svchost.exe opened LSASS without the right to read its memory (0x101001)</description>
+  </rule>
+
+  <!-- PowerShell writes and deletes this small test file every time it starts. -->
+  <rule id="100203" level="3">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\+__PSScriptPolicyTest_[a-z0-9]{8}\.[a-z0-9]{3}\.ps1$</field>
+    <options>no_full_log</options>
+    <description>Normal: PowerShell start-up test file</description>
+  </rule>
+</group>

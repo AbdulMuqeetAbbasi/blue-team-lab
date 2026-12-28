@@ -1,0 +1,602 @@
+{
+ "note": "Events written for these tests. They are not recordings. \"expect\" is the rule that must answer; null means no alert of level 12 or higher.",
+ "events": [
+  {
+   "id": "explorer-by-service",
+   "title": "A Windows service opens Explorer with limited rights",
+   "expect": 100200,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x40",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "explorer-injected-service",
+   "title": "Same service, but the call comes from memory (injected code)",
+   "expect": 92910,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x40",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e|UNKNOWN(000001996D252982)"
+   }
+  },
+  {
+   "id": "explorer-full-rights",
+   "title": "A service asks for full rights over Explorer",
+   "expect": 92910,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\svchost.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "explorer-fake-service",
+   "title": "A copy of svchost.exe in the wrong folder opens Explorer",
+   "expect": 92910,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Users\\Public\\svchost.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x40",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "csrss-signal",
+   "title": "csrss.exe signals LSASS at shutdown",
+   "expect": 100201,
+   "log": "sysmon",
+   "event_id": 8,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\csrss.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "StartModule": "C:\\Windows\\System32\\KERNELBASE.dll",
+    "StartFunction": "CtrlRoutine"
+   }
+  },
+  {
+   "id": "lsass-thread",
+   "title": "PowerShell starts a thread inside LSASS",
+   "expect": 92403,
+   "log": "sysmon",
+   "event_id": 8,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "StartModule": "-",
+    "StartFunction": "-"
+   }
+  },
+  {
+   "id": "lsass-svchost",
+   "title": "svchost.exe opens LSASS without the right to read it",
+   "expect": 100202,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\svchost.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x101001",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "ps-test-file",
+   "title": "PowerShell writes its start-up test file",
+   "expect": 100203,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetFilename": "C:\\Users\\user\\AppData\\Local\\Temp\\__PSScriptPolicyTest_uhbn2mfs.cct.ps1"
+   }
+  },
+  {
+   "id": "ps-temp-script",
+   "title": "PowerShell writes a different script to the same folder",
+   "expect": 92213,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetFilename": "C:\\Users\\user\\AppData\\Local\\Temp\\update.ps1"
+   }
+  },
+  {
+   "id": "lsass-full",
+   "title": "A program opens LSASS with full rights",
+   "expect": 100210,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Tools\\dump.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "lsass-memory",
+   "title": "Code in memory opens LSASS with full rights",
+   "expect": 100211,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e|UNKNOWN(000001996D252982)"
+   }
+  },
+  {
+   "id": "lsass-defender",
+   "title": "Harmless: Microsoft Defender opens LSASS",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18\\MsMpEng.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "lsass-query",
+   "title": "Harmless: a program asks LSASS for basic information only",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Program Files\\Monitor\\agent.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1000",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "pfx-powershell",
+   "title": "PowerShell exports a private key",
+   "expect": 100212,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetFilename": "C:\\Users\\user\\Downloads\\export.pfx"
+   }
+  },
+  {
+   "id": "pfx-manager",
+   "title": "Harmless: the certificate manager exports a file",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\mmc.exe",
+    "TargetFilename": "C:\\Users\\user\\Documents\\mail.pfx"
+   }
+  },
+  {
+   "id": "keylogger",
+   "title": "A script reads keystrokes",
+   "expect": 100213,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "$key = $API::GetAsyncKeyState($ascii)",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "clipboard",
+   "title": "A script reads the clipboard",
+   "expect": 100214,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "Get-Clipboard",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "plain-script",
+   "title": "Harmless: an everyday admin script",
+   "expect": null,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "Get-Service | Where-Object Status -eq Running",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "service-no-publisher",
+   "title": "A service starts a program that names no publisher",
+   "expect": 100215,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\updatesvc.exe",
+    "Company": "-",
+    "Description": "-",
+    "OriginalFileName": "-",
+    "CommandLine": "C:\\Windows\\System32\\updatesvc.exe",
+    "ParentImage": "C:\\Windows\\System32\\services.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\services.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "service-normal",
+   "title": "Harmless: a service starts a Microsoft program",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\spoolsv.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "spoolsv.exe",
+    "CommandLine": "C:\\Windows\\System32\\spoolsv.exe",
+    "ParentImage": "C:\\Windows\\System32\\services.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\services.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "registry-encoded",
+   "title": "An encoded command is saved in the registry",
+   "expect": 100216,
+   "log": "sysmon",
+   "event_id": 13,
+   "data": {
+    "EventType": "SetValue",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Vendor\\value",
+    "Details": "powershell.exe -nop -w hidden -e QQBCAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIA"
+   }
+  },
+  {
+   "id": "registry-plain",
+   "title": "Harmless: an installer saves its program path",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 13,
+   "data": {
+    "EventType": "SetValue",
+    "Image": "C:\\Windows\\System32\\msiexec.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Vendor\\Path",
+    "Details": "C:\\Program Files\\Vendor\\app.exe"
+   }
+  },
+  {
+   "id": "registry-run",
+   "title": "PowerShell runs text it read from the registry",
+   "expect": 100217,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -c \"Get-ItemPropertyValue 'HKLM:\\SOFTWARE\\Vendor' 'value' | Invoke-Expression\"",
+    "ParentImage": "C:\\Program Files\\Vendor\\app.exe",
+    "ParentCommandLine": "C:\\Program Files\\Vendor\\app.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "registry-read",
+   "title": "Harmless: a script only reads a registry value",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -c \"Get-ItemPropertyValue 'HKLM:\\SOFTWARE\\Vendor' 'Version'\"",
+    "ParentImage": "C:\\Windows\\Explorer.EXE",
+    "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "fake-sysinternals",
+   "title": "A program named accesschk.exe that names no publisher",
+   "expect": 100218,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\accesschk.exe",
+    "Company": "-",
+    "Description": "-",
+    "OriginalFileName": "-",
+    "CommandLine": "accesschk.exe",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "real-sysinternals",
+   "title": "Harmless: the real AccessChk",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\accesschk64.exe",
+    "Company": "Sysinternals - www.sysinternals.com",
+    "Description": "-",
+    "OriginalFileName": "accesschk.exe",
+    "CommandLine": "accesschk64.exe -d C:\\Data",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "sdelete-user",
+   "title": "SDelete wipes a file in a user folder",
+   "expect": 100219,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\sdelete64.exe",
+    "Company": "Sysinternals - www.sysinternals.com",
+    "Description": "-",
+    "OriginalFileName": "sdelete.exe",
+    "CommandLine": "sdelete64.exe /accepteula C:\\Users\\user\\Downloads\\tool.zip",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "sdelete-disk",
+   "title": "Harmless: SDelete cleans free space on a data disk",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\sdelete64.exe",
+    "Company": "Sysinternals - www.sysinternals.com",
+    "Description": "-",
+    "OriginalFileName": "sdelete.exe",
+    "CommandLine": "sdelete64.exe -z D:",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "psexec-password",
+   "title": "PsExec with a password on the command line",
+   "expect": 100220,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\PsExec64.exe",
+    "Company": "Sysinternals - www.sysinternals.com",
+    "Description": "-",
+    "OriginalFileName": "psexec.c",
+    "CommandLine": "PsExec64.exe -accepteula \\\\WS-02 -u lab\\admin -p example -i C:\\Windows\\Temp\\tool.exe",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "psexec-local",
+   "title": "Harmless: PsExec opens a local system tool",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\PsExec64.exe",
+    "Company": "Sysinternals - www.sysinternals.com",
+    "Description": "-",
+    "OriginalFileName": "psexec.c",
+    "CommandLine": "PsExec64.exe -s -i regedit.exe",
+    "ParentImage": "C:\\Windows\\Explorer.EXE",
+    "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "psexec-remote-run",
+   "title": "PsExec starts a program on the target",
+   "expect": 100221,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\Temp\\tool.exe",
+    "Company": "-",
+    "Description": "-",
+    "OriginalFileName": "-",
+    "CommandLine": "C:\\Windows\\Temp\\tool.exe",
+    "ParentImage": "C:\\Windows\\PSEXESVC.exe",
+    "ParentCommandLine": "C:\\Windows\\PSEXESVC.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "temp-shell",
+   "title": "A program in the temporary folder opens a shell",
+   "expect": 100222,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "Cmd.Exe",
+    "CommandLine": "cmd.exe",
+    "ParentImage": "C:\\Windows\\Temp\\tool.exe",
+    "ParentCommandLine": "C:\\Windows\\Temp\\tool.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "installer-shell",
+   "title": "Harmless: an installed program opens a shell",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "Cmd.Exe",
+    "CommandLine": "cmd.exe /c ver",
+    "ParentImage": "C:\\Program Files\\Vendor\\setup.exe",
+    "ParentCommandLine": "C:\\Program Files\\Vendor\\setup.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "temp-beacon",
+   "title": "A program in the temporary folder calls one address 50 times",
+   "expect": 100224,
+   "log": "sysmon",
+   "event_id": 3,
+   "repeat": 50,
+   "data": {
+    "Image": "C:\\Windows\\Temp\\tool.exe",
+    "User": "LAB\\user",
+    "Protocol": "tcp",
+    "Initiated": "true",
+    "SourceIp": "192.0.2.10",
+    "SourcePort": "50000",
+    "DestinationIp": "198.51.100.7",
+    "DestinationPort": "8443"
+   }
+  },
+  {
+   "id": "temp-few-calls",
+   "title": "Harmless: an installer connects twice",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 3,
+   "repeat": 2,
+   "data": {
+    "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\setup.exe",
+    "User": "LAB\\user",
+    "Protocol": "tcp",
+    "Initiated": "true",
+    "SourceIp": "192.0.2.10",
+    "SourcePort": "50000",
+    "DestinationIp": "198.51.100.8",
+    "DestinationPort": "443"
+   }
+  },
+  {
+   "id": "rar-password",
+   "title": "RAR packs files with a password",
+   "expect": 100225,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\Rar.exe",
+    "Company": "Alexander Roshal",
+    "Description": "Command line RAR",
+    "OriginalFileName": "-",
+    "CommandLine": "\"C:\\Tools\\Rar.exe\" a -hpExample C:\\Users\\user\\out.rar C:\\Users\\user\\Documents",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "rar-plain",
+   "title": "Harmless: RAR packs photos without a password",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Tools\\Rar.exe",
+    "Company": "Alexander Roshal",
+    "Description": "Command line RAR",
+    "OriginalFileName": "-",
+    "CommandLine": "\"C:\\Tools\\Rar.exe\" a D:\\Backup\\photos.rar D:\\Photos",
+    "ParentImage": "C:\\Windows\\Explorer.EXE",
+    "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "webdav-ip",
+   "title": "Windows opens a web folder on a bare IP address",
+   "expect": 100226,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "rundll32.exe C:\\Windows\\system32\\davclnt.dll,DavSetCookie 198.51.100.7 http://198.51.100.7/webdav",
+    "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\svchost.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "webdav-name",
+   "title": "Harmless: a web folder on a named company server",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "rundll32.exe C:\\Windows\\system32\\davclnt.dll,DavSetCookie files.example.com@SSL https://files.example.com/team",
+    "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\svchost.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  }
+ ]
+}

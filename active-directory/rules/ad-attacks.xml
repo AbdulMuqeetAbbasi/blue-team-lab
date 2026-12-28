@@ -1,0 +1,40 @@
+<!--
+  The Active Directory attacks from this lab, seen from the Windows Security log.
+  4624 is written by the computer that was logged on to; 4768 and 4769 by the domain controller.
+-->
+<group name="windows,blue_team_lab,active_directory,">
+
+  <!-- SMB relay and pass-the-hash both end like this: the built-in Administrator (its ID always ends in -500)
+       logs on over the network with NTLM. Inside a domain that should be Kerberos. -->
+  <rule id="100240" level="12">
+    <if_sid>92651, 92652, 92657</if_sid>
+    <field name="win.eventdata.logonType">^3$</field>
+    <field name="win.eventdata.authenticationPackageName">^NTLM$</field>
+    <field name="win.eventdata.targetUserSid" type="pcre2">^S-1-5-21-[\d-]+-500$</field>
+    <options>no_full_log</options>
+    <description>Built-in Administrator logged on over the network with NTLM from $(win.eventdata.ipAddress): check for SMB relay or pass-the-hash</description>
+    <mitre><id>T1557.001</id><id>T1550.002</id></mitre>
+  </rule>
+
+  <!-- Kerberoasting asks for a service ticket with old RC4 encryption (0x17), because it cracks fastest. -->
+  <rule id="100241" level="12">
+    <if_sid>60103, 60106</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <field name="win.eventdata.serviceName" type="pcre2" negate="yes">(?i)(\$$|^krbtgt$)</field>
+    <options>no_full_log</options>
+    <description>RC4 service ticket for $(win.eventdata.serviceName) requested by $(win.eventdata.targetUserName): possible Kerberoasting</description>
+    <mitre><id>T1558.003</id></mitre>
+  </rule>
+
+  <!-- AS-REP roasting needs an account that gets a ticket without proving its password first (pre-authentication type 0). -->
+  <rule id="100242" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4768$</field>
+    <field name="win.eventdata.preAuthType">^0$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2" negate="yes">\$$</field>
+    <options>no_full_log</options>
+    <description>Ticket given to $(win.eventdata.targetUserName) without pre-authentication: possible AS-REP roasting</description>
+    <mitre><id>T1558.004</id></mitre>
+  </rule>
+</group>

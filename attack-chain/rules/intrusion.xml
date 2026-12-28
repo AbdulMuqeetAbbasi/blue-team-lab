@@ -1,0 +1,145 @@
+<!--
+  Gaps: steps of a full intrusion that Wazuh 4.14.1 misses or rates too low to be noticed.
+  Rules look for behaviour, not for the file names, addresses or hashes of one attack.
+-->
+<group name="windows,sysmon,blue_team_lab,intrusion,">
+
+  <!-- Credential access -->
+  <rule id="100210" level="12">
+    <if_group>sysmon_event_10</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1fffff|1f3fff|1f1fff|1f0fff|143a|1438|1410|1010)$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)(^c:\\+windows\\+system32\\+(csrss|wininit|services|smss|lsm|svchost)|\\+MsMpEng)\.exe$</field>
+    <options>no_full_log</options>
+    <description>LSASS opened with the right to read passwords by $(win.eventdata.sourceImage)</description>
+    <mitre><id>T1003.001</id></mitre>
+  </rule>
+  <!-- .NET programs also call from memory, so this can be a script listing programs. A thread started inside
+       LSASS (Sysmon event 8, rule 92403) right after it is what confirms the theft. See the playbook. -->
+  <rule id="100211" level="14">
+    <if_sid>100210</if_sid>
+    <field name="win.eventdata.callTrace" type="pcre2">UNKNOWN</field>
+    <options>no_full_log</options>
+    <description>LSASS opened with full rights by in-memory code inside $(win.eventdata.sourceImage): check for password theft</description>
+    <mitre><id>T1003.001</id><id>T1055</id></mitre>
+  </rule>
+  <rule id="100212" level="12">
+    <if_sid>92224</if_sid>
+    <options>no_full_log</options>
+    <description>PowerShell exported a certificate with its private key: $(win.eventdata.targetFilename)</description>
+    <mitre><id>T1552.004</id></mitre>
+  </rule>
+  <rule id="100213" level="14">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)GetAsyncKeyState|SetWindowsHookEx</field>
+    <options>no_full_log</options>
+    <description>PowerShell script reads keystrokes (keylogger)</description>
+    <mitre><id>T1056.001</id></mitre>
+  </rule>
+  <rule id="100214" level="8">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)\bGet-Clipboard\b</field>
+    <options>no_full_log</options>
+    <description>PowerShell read the clipboard</description>
+    <mitre><id>T1115</id></mitre>
+  </rule>
+
+  <!-- Staying on the computer. Wazuh drops fields that only hold "-", so "no publisher" is read from the event text. -->
+  <rule id="100215" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^c:\\+windows\\+system32\\+services\.exe$</field>
+    <field name="win.system.message" type="pcre2">Company: -(\s|\\|$)</field>
+    <options>no_full_log</options>
+    <description>Service started a program that names no publisher: $(win.eventdata.image)</description>
+    <mitre><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="100216" level="14">
+    <if_group>sysmon_event_13</if_group>
+    <field name="win.eventdata.details" type="pcre2">(?i)powershell.*\s-e(c|n[a-z]*)?\s+[a-z0-9+/]{40,}</field>
+    <options>no_full_log</options>
+    <description>Encoded PowerShell command hidden in the registry: $(win.eventdata.targetObject)</description>
+    <mitre><id>T1027.011</id><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="100217" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Get-ItemProperty(Value)?\b.*\bHK(LM|CU)\b.*(Invoke-Expression|\biex\b)</field>
+    <options>no_full_log</options>
+    <description>PowerShell read text from the registry and ran it</description>
+    <mitre><id>T1059.001</id><id>T1027.011</id></mitre>
+  </rule>
+
+  <!-- Hiding -->
+  <rule id="100218" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(accesschk|autoruns|autorunsc|handle|procdump|procexp|psexec|sdelete|strings|tcpview)(64)?\.exe$</field>
+    <field name="win.system.message" type="pcre2">Company: -(\s|\\|$)</field>
+    <options>no_full_log</options>
+    <description>Program uses the name of a Sysinternals tool but is not one: $(win.eventdata.image)</description>
+    <mitre><id>T1036.005</id></mitre>
+  </rule>
+  <rule id="100219" level="12">
+    <if_sid>92063</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\\+(users|programdata|windows\\+temp)\\+</field>
+    <options>no_full_log</options>
+    <description>SDelete wiped a file beyond recovery: $(win.eventdata.commandLine)</description>
+    <mitre><id>T1070.004</id></mitre>
+  </rule>
+
+  <!-- Moving to another computer -->
+  <rule id="100220" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.originalFileName" type="pcre2">(?i)^psexec\.c$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\\\\+[^\\\s]+\s.*\s-p\s+\S+</field>
+    <options>no_full_log</options>
+    <description>PsExec used against another computer with a password on the command line</description>
+    <mitre><id>T1021.002</id><id>T1078</id></mitre>
+  </rule>
+  <rule id="100221" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\+PSEXESVC\.exe$</field>
+    <options>no_full_log</options>
+    <description>Another computer ran a program here through PsExec: $(win.eventdata.image)</description>
+    <mitre><id>T1569.002</id><id>T1021.002</id></mitre>
+  </rule>
+  <rule id="100222" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(cmd|powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^c:\\+(windows\\+temp|users\\+public)\\+</field>
+    <options>no_full_log</options>
+    <description>Program in a temporary folder opened a command shell: $(win.eventdata.parentImage)</description>
+    <mitre><id>T1059</id></mitre>
+  </rule>
+
+  <!-- Remote control and theft -->
+  <rule id="100223" level="3">
+    <if_group>sysmon_event3</if_group>
+    <field name="win.eventdata.initiated">^true$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^c:\\+(windows\\+temp|users\\+public|users\\+[^\\]+\\+appdata\\+local\\+temp)\\+</field>
+    <options>no_full_log</options>
+    <description>Program in a temporary folder connected to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <mitre><id>T1071</id></mitre>
+  </rule>
+  <rule id="100224" level="13" frequency="50" timeframe="600">
+    <if_matched_sid>100223</if_matched_sid>
+    <same_field>win.system.computer</same_field>
+    <same_field>win.eventdata.destinationIp</same_field>
+    <options>no_full_log</options>
+    <description>Program in a temporary folder keeps calling $(win.eventdata.destinationIp):$(win.eventdata.destinationPort): likely remote control</description>
+    <mitre><id>T1071</id></mitre>
+  </rule>
+  <rule id="100225" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(rar|7z|7za|7zr)(\.exe)?[\\"']*\s+a\s(.*\s)?-(hp|p)\S+</field>
+    <options>no_full_log</options>
+    <description>Files packed into a password-protected archive by $(win.eventdata.image)</description>
+    <mitre><id>T1560.001</id></mitre>
+  </rule>
+  <rule id="100226" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)davclnt\.dll,\s*DavSetCookie\s+\d{1,3}(\.\d{1,3}){3}\b</field>
+    <options>no_full_log</options>
+    <description>Windows opened a web folder (WebDAV) on a bare IP address: possible file theft</description>
+    <mitre><id>T1048.003</id></mitre>
+  </rule>
+</group>

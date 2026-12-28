@@ -1,0 +1,151 @@
+{
+ "note": "Events written for these tests from Microsoft's description of each event. They are not recordings from the lab. \"expect\" is the rule that must answer; null means no alert of level 12 or higher.",
+ "events": [
+  {
+   "id": "relay-admin",
+   "title": "Built-in Administrator logs on with NTLM: the name says DC-01, the address is the attacker",
+   "expect": 100240,
+   "log": "security",
+   "event_id": 4624,
+   "data": {
+    "TargetUserSid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+    "TargetUserName": "Administrator",
+    "TargetDomainName": "LAB",
+    "LogonType": "3",
+    "LogonProcessName": "NtLmSsp",
+    "AuthenticationPackageName": "NTLM",
+    "WorkstationName": "DC-01",
+    "IpAddress": "192.0.2.66",
+    "IpPort": "41234"
+   }
+  },
+  {
+   "id": "admin-kerberos",
+   "title": "Harmless: the same account with Kerberos",
+   "expect": null,
+   "log": "security",
+   "event_id": 4624,
+   "data": {
+    "TargetUserSid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+    "TargetUserName": "Administrator",
+    "TargetDomainName": "LAB",
+    "LogonType": "3",
+    "LogonProcessName": "Kerberos",
+    "AuthenticationPackageName": "Kerberos",
+    "WorkstationName": "-",
+    "IpAddress": "192.0.2.10",
+    "IpPort": "41234"
+   }
+  },
+  {
+   "id": "user-ntlm",
+   "title": "Harmless: a normal user with NTLM",
+   "expect": null,
+   "log": "security",
+   "event_id": 4624,
+   "data": {
+    "TargetUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1107",
+    "TargetUserName": "user",
+    "TargetDomainName": "LAB",
+    "LogonType": "3",
+    "LogonProcessName": "NtLmSsp",
+    "AuthenticationPackageName": "NTLM",
+    "WorkstationName": "WS-01",
+    "IpAddress": "192.0.2.11",
+    "IpPort": "41234"
+   }
+  },
+  {
+   "id": "kerberoast",
+   "title": "RC4 ticket for a service account",
+   "expect": 100241,
+   "log": "security",
+   "event_id": 4769,
+   "data": {
+    "TargetUserName": "user@LAB.LOCAL",
+    "TargetDomainName": "LAB.LOCAL",
+    "ServiceName": "sqlservice",
+    "ServiceSid": "S-1-5-21-1111111111-2222222222-3333333333-1120",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "::ffff:192.0.2.66",
+    "IpPort": "41235",
+    "Status": "0x0"
+   }
+  },
+  {
+   "id": "ticket-aes",
+   "title": "Harmless: the same service with AES",
+   "expect": null,
+   "log": "security",
+   "event_id": 4769,
+   "data": {
+    "TargetUserName": "user@LAB.LOCAL",
+    "TargetDomainName": "LAB.LOCAL",
+    "ServiceName": "sqlservice",
+    "ServiceSid": "S-1-5-21-1111111111-2222222222-3333333333-1120",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x12",
+    "IpAddress": "::ffff:192.0.2.66",
+    "IpPort": "41235",
+    "Status": "0x0"
+   }
+  },
+  {
+   "id": "ticket-computer",
+   "title": "Harmless: RC4 ticket for a computer account",
+   "expect": null,
+   "log": "security",
+   "event_id": 4769,
+   "data": {
+    "TargetUserName": "user@LAB.LOCAL",
+    "TargetDomainName": "LAB.LOCAL",
+    "ServiceName": "FILESRV$",
+    "ServiceSid": "S-1-5-21-1111111111-2222222222-3333333333-1120",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "::ffff:192.0.2.66",
+    "IpPort": "41235",
+    "Status": "0x0"
+   }
+  },
+  {
+   "id": "asrep-roast",
+   "title": "Ticket for an account that skips pre-authentication",
+   "expect": 100242,
+   "log": "security",
+   "event_id": 4768,
+   "data": {
+    "TargetUserName": "svc-legacy",
+    "TargetDomainName": "LAB",
+    "TargetSid": "S-1-5-21-1111111111-2222222222-3333333333-1121",
+    "ServiceName": "krbtgt",
+    "TicketOptions": "0x50800000",
+    "Status": "0x0",
+    "TicketEncryptionType": "0x17",
+    "PreAuthType": "0",
+    "IpAddress": "::ffff:192.0.2.66",
+    "IpPort": "41236"
+   }
+  },
+  {
+   "id": "tgt-normal",
+   "title": "Harmless: a normal sign-in",
+   "expect": null,
+   "log": "security",
+   "event_id": 4768,
+   "data": {
+    "TargetUserName": "user",
+    "TargetDomainName": "LAB",
+    "TargetSid": "S-1-5-21-1111111111-2222222222-3333333333-1121",
+    "ServiceName": "krbtgt",
+    "TicketOptions": "0x50800000",
+    "Status": "0x0",
+    "TicketEncryptionType": "0x17",
+    "PreAuthType": "2",
+    "IpAddress": "::ffff:192.0.2.66",
+    "IpPort": "41236"
+   }
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "image": "wazuh/wazuh-manager:4.14.1",
+ "date": "2026-12-29",
+ "sha256": {
+  "office-powershell.xml": "27f9efec2b02cd814f4676e74c2d041d2db65bff59276f5ac113d2cbf43f3e61",
+  "tuning.xml": "ce1e68258fec73f1af2a5dd4474e36583cf6a6bad383484d472e414e9bef2705",
+  "intrusion.xml": "e73f5d46a6170901f37ca50c449730ab3867f0df78b4ad550b374c276c5fad17",
+  "ad-attacks.xml": "d4cf48709b5b97504db6de7149da01f7c3cc0fda26ae1e17e169411ff8fa5d7f"
+ },
+ "events": 47,
+ "harmless": 19,
+ "results": [
+  {
+   "id": "explorer-by-service",
+   "expected": 100200,
+   "rule": 100200,
+   "level": 3
+  },
+  {
+   "id": "explorer-injected-service",
+   "expected": 92910,
+   "rule": 92910,
+   "level": 12
+  },
+  {
+   "id": "explorer-full-rights",
+   "expected": 92910,
+   "rule": 92910,
+   "level": 12
+  },
+  {
+   "id": "explorer-fake-service",
+   "expected": 92910,
+   "rule": 92910,
+   "level": 12
+  },
+  {
+   "id": "csrss-signal",
+   "expected": 100201,
+   "rule": 100201,
+   "level": 3
+  },
+  {
+   "id": "lsass-thread",
+   "expected": 92403,
+   "rule": 92403,
+   "level": 12
+  },
+  {
+   "id": "lsass-svchost",
+   "expected": 100202,
+   "rule": 100202,
+   "level": 3
+  },
+  {
+   "id": "ps-test-file",
+   "expected": 100203,
+   "rule": 100203,
+   "level": 3
+  },
+  {
+   "id": "ps-temp-script",
+   "expected": 92213,
+   "rule": 92213,
+   "level": 15
+  },
+  {
+   "id": "lsass-full",
+   "expected": 100210,
+   "rule": 100210,
+   "level": 12
+  },
+  {
+   "id": "lsass-memory",
+   "expected": 100211,
+   "rule": 100211,
+   "level": 14
+  },
+  {
+   "id": "lsass-defender",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "lsass-query",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "pfx-powershell",
+   "expected": 100212,
+   "rule": 100212,
+   "level": 12
+  },
+  {
+   "id": "pfx-manager",
+   "expected": null,
+   "rule": 92223,
+   "level": 3
+  },
+  {
+   "id": "keylogger",
+   "expected": 100213,
+   "rule": 100213,
+   "level": 14
+  },
+  {
+   "id": "clipboard",
+   "expected": 100214,
+   "rule": 100214,
+   "level": 8
+  },
+  {
+   "id": "plain-script",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "service-no-publisher",
+   "expected": 100215,
+   "rule": 100215,
+   "level": 12
+  },
+  {
+   "id": "service-normal",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "registry-encoded",
+   "expected": 100216,
+   "rule": 100216,
+   "level": 14
+  },
+  {
+   "id": "registry-plain",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "registry-run",
+   "expected": 100217,
+   "rule": 100217,
+   "level": 13
+  },
+  {
+   "id": "registry-read",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "fake-sysinternals",
+   "expected": 100218,
+   "rule": 100218,
+   "level": 13
+  },
+  {
+   "id": "real-sysinternals",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "sdelete-user",
+   "expected": 100219,
+   "rule": 100219,
+   "level": 12
+  },
+  {
+   "id": "sdelete-disk",
+   "expected": null,
+   "rule": 92063,
+   "level": 6
+  },
+  {
+   "id": "psexec-password",
+   "expected": 100220,
+   "rule": 100220,
+   "level": 12
+  },
+  {
+   "id": "psexec-local",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "psexec-remote-run",
+   "expected": 100221,
+   "rule": 100221,
+   "level": 13
+  },
+  {
+   "id": "temp-shell",
+   "expected": 100222,
+   "rule": 100222,
+   "level": 12
+  },
+  {
+   "id": "installer-shell",
+   "expected": null,
+   "rule": 92052,
+   "level": 4
+  },
+  {
+   "id": "temp-beacon",
+   "expected": 100224,
+   "rule": 100224,
+   "level": 13
+  },
+  {
+   "id": "temp-few-calls",
+   "expected": null,
+   "rule": 100223,
+   "level": 3
+  },
+  {
+   "id": "rar-password",
+   "expected": 100225,
+   "rule": 100225,
+   "level": 12
+  },
+  {
+   "id": "rar-plain",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "webdav-ip",
+   "expected": 100226,
+   "rule": 100226,
+   "level": 13
+  },
+  {
+   "id": "webdav-name",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "relay-admin",
+   "expected": 100240,
+   "rule": 100240,
+   "level": 12
+  },
+  {
+   "id": "admin-kerberos",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "user-ntlm",
+   "expected": null,
+   "rule": 92657,
+   "level": 6
+  },
+  {
+   "id": "kerberoast",
+   "expected": 100241,
+   "rule": 100241,
+   "level": 12
+  },
+  {
+   "id": "ticket-aes",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "ticket-computer",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "asrep-roast",
+   "expected": 100242,
+   "rule": 100242,
+   "level": 12
+  },
+  {
+   "id": "tgt-normal",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  }
+ ]
+}
