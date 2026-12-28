@@ -1,0 +1,21 @@
+<group name="sysmon,windows,office_child_process,">
+  <rule id="100110" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\(winword|excel|powerpnt|outlook|onenote)\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <description>Office started PowerShell: $(win.eventdata.parentImage)</description>
+    <mitre><id>T1059.001</id><id>T1204.002</id></mitre>
+  </rule>
+  <rule id="100111" level="14">
+    <if_sid>100110</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/]e(c|n[a-z]*)?\s+(\\?["'])?[a-z0-9+/]{16,}={0,2}</field>
+    <description>Office started PowerShell with an encoded command</description>
+    <mitre><id>T1059.001</id><id>T1027</id></mitre>
+  </rule>
+  <rule id="100112" level="13">
+    <if_sid>100110</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(downloadstring|downloadfile|invoke-webrequest|\biwr\b|start-bitstransfer)</field>
+    <description>Office started PowerShell that downloads a file or script</description>
+    <mitre><id>T1059.001</id><id>T1105</id></mitre>
+  </rule>
+</group>
