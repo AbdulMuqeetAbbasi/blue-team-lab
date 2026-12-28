@@ -1,0 +1,258 @@
+{
+ "image": "splunk/splunk:10.0.13",
+ "recording": "98a073140860560d70080ace9142961be4f64b4862bae892d62d0f254d0fdbe5",
+ "events": [
+  {
+   "host": "NASHUA",
+   "count": "29056"
+  },
+  {
+   "host": "NEWYORK",
+   "count": "23935"
+  },
+  {
+   "host": "SCRANTON",
+   "count": "131119"
+  },
+  {
+   "host": "UTICA",
+   "count": "11971"
+  }
+ ],
+ "signals": [
+  {
+   "host": "NASHUA",
+   "signal": "signal_lsass_opened",
+   "name": "Code in memory opened the password process",
+   "tactic": "Passwords",
+   "risk": "20",
+   "count": "1",
+   "first": "03:09:29"
+  },
+  {
+   "host": "NASHUA",
+   "signal": "signal_psexec_program",
+   "name": "Another computer started a program here",
+   "tactic": "Spreading",
+   "risk": "30",
+   "count": "4",
+   "first": "03:11:40"
+  },
+  {
+   "host": "NASHUA",
+   "signal": "signal_unusual_folder_connects",
+   "name": "A program in an unusual folder went online",
+   "tactic": "Remote control",
+   "risk": "20",
+   "count": "348",
+   "first": "03:15:05"
+  },
+  {
+   "host": "NASHUA",
+   "signal": "signal_locked_archive",
+   "name": "Files were packed with a password",
+   "tactic": "Taking files",
+   "risk": "30",
+   "count": "1",
+   "first": "03:16:19"
+  },
+  {
+   "host": "NASHUA",
+   "signal": "signal_files_wiped",
+   "name": "Files were wiped for good",
+   "tactic": "Hiding",
+   "risk": "20",
+   "count": "3",
+   "first": "03:16:52"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_screensaver_program",
+   "name": "A .scr program was opened",
+   "tactic": "Getting in",
+   "risk": "30",
+   "count": "1",
+   "first": "02:55:56"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_unusual_folder_connects",
+   "name": "A program in an unusual folder went online",
+   "tactic": "Remote control",
+   "risk": "20",
+   "count": "1",
+   "first": "02:55:59"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_admin_without_prompt",
+   "name": "Admin rights without the usual prompt",
+   "tactic": "Getting admin",
+   "risk": "40",
+   "count": "1",
+   "first": "02:58:43"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_files_wiped",
+   "name": "Files were wiped for good",
+   "tactic": "Hiding",
+   "risk": "20",
+   "count": "3",
+   "first": "03:02:04"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_code_in_registry",
+   "name": "Hidden command stored in the registry",
+   "tactic": "Staying",
+   "risk": "40",
+   "count": "1",
+   "first": "03:04:23"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_startup_folder",
+   "name": "Something was added to the startup folder",
+   "tactic": "Staying",
+   "risk": "20",
+   "count": "1",
+   "first": "03:04:23"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_fake_sysinternals",
+   "name": "A fake Sysinternals tool ran",
+   "tactic": "Hiding",
+   "risk": "40",
+   "count": "1",
+   "first": "03:04:34"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_private_key_exported",
+   "name": "A private key was exported",
+   "tactic": "Passwords",
+   "risk": "30",
+   "count": "1",
+   "first": "03:04:57"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_lsass_opened",
+   "name": "Code in memory opened the password process",
+   "tactic": "Passwords",
+   "risk": "20",
+   "count": "2",
+   "first": "03:05:16"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_lsass_thread",
+   "name": "Foreign code ran inside the password process",
+   "tactic": "Passwords",
+   "risk": "50",
+   "count": "1",
+   "first": "03:05:16"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_keys_recorded",
+   "name": "A script read the keyboard",
+   "tactic": "Spying",
+   "risk": "40",
+   "count": "2",
+   "first": "03:06:59"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_web_folder_on_address",
+   "name": "A web folder was opened on a bare address",
+   "tactic": "Taking files",
+   "risk": "30",
+   "count": "5",
+   "first": "03:08:50"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_remote_powershell",
+   "name": "PowerShell was run on another computer",
+   "tactic": "Spreading",
+   "risk": "15",
+   "count": "1",
+   "first": "03:09:23"
+  },
+  {
+   "host": "SCRANTON",
+   "signal": "signal_unknown_service",
+   "name": "A service started a program with no publisher",
+   "tactic": "Staying",
+   "risk": "25",
+   "count": "1",
+   "first": "03:19:14"
+  }
+ ],
+ "cases": [
+  {
+   "host": "SCRANTON",
+   "risk": "420",
+   "tactics": "9",
+   "signals": "14",
+   "events": "22",
+   "case": "Open a case"
+  },
+  {
+   "host": "NASHUA",
+   "risk": "120",
+   "tactics": "5",
+   "signals": "5",
+   "events": "357",
+   "case": "Open a case"
+  }
+ ],
+ "opened": [
+  {
+   "host": "NASHUA",
+   "opened": "03:16:19"
+  },
+  {
+   "host": "SCRANTON",
+   "opened": "03:02:04"
+  }
+ ],
+ "lsass": [
+  {
+   "host": "NASHUA",
+   "programs": "34",
+   "rights": "0x1f3fff",
+   "threads_from_no_file": "0",
+   "threads_from_windows": "0"
+  },
+  {
+   "host": "SCRANTON",
+   "programs": "10",
+   "rights": [
+    "0x1f3fff",
+    "0x1fffff"
+   ],
+   "threads_from_no_file": "1",
+   "threads_from_windows": "1"
+  }
+ ],
+ "calls_home": [
+  {
+   "host": "NASHUA",
+   "DestinationIp": "192.168.0.4",
+   "DestinationPort": "8443",
+   "calls": "348",
+   "seconds": "174"
+  },
+  {
+   "host": "SCRANTON",
+   "DestinationIp": "192.168.0.5",
+   "DestinationPort": "1234",
+   "calls": "1",
+   "seconds": "0"
+  }
+ ]
+}

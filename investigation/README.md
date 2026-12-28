@@ -61,12 +61,16 @@ Both computers raised the same alarm: PowerShell opened LSASS, the process that 
 |---|---|---|
 | LSASS opened with full rights | Yes | Yes |
 | Called from code in memory, not a file | Yes | Yes |
-| Most other running programs opened in the same second | Yes | Yes, 33 kinds |
-| **New thread started inside LSASS** (Sysmon event 8) | **Yes** | **No** |
+| Other programs opened in the same second | 9 | 33 |
+| **Thread inside LSASS that belongs to no file** (Sysmon event 8) | **Yes** | **No** |
 | What it really was | **Password theft** | `Get-Process -IncludeUserName`, a list of running programs |
 
-Everything in the alert itself is the same. One extra event decides it: a thread inside LSASS means somebody's code is
-running in there. Opening it does not.
+Everything in the alert itself is the same. One extra event decides it: a thread that starts inside LSASS, in memory that
+belongs to no file (`StartModule: -`), means somebody's code is running in there. Opening LSASS does not.
+
+The start address matters, because Windows starts threads there too. When SCRANTON restarted at 03:18:34, `csrss.exe` started
+one in LSASS and in 92 other programs, all from Windows' own `KERNELBASE.dll`. My first version of this page said that any
+thread was proof. [Searching the same logs in Splunk](../splunk) showed me that it is not.
 
 Reporting both as password theft would have been wrong. NASHUA still belongs to the attack, because the attacker ran that
 list. But the hashes were taken on SCRANTON, so that is where the password reset starts. The rule's text says "check for

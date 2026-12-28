@@ -2,15 +2,26 @@
 
 [![Rules tested in Wazuh](https://github.com/AbdulMuqeetAbbasi/blue-team-lab/actions/workflows/test-rules.yml/badge.svg)](https://github.com/AbdulMuqeetAbbasi/blue-team-lab/actions/workflows/test-rules.yml)
 
-**One attack, followed from the first click to the fix.** I replayed a recorded attack through Wazuh, worked out what
+**One attack, followed from the first click to the fix.** I replayed a recorded attack through Wazuh and Splunk, worked out what
 happened, wrote the rules that were missing, and checked which Active Directory settings and network walls would have stopped it.
 
 By [Abdul Muqeet Abbasi](https://github.com/AbdulMuqeetAbbasi), BS Cyber Security, Islamabad.
 
-[![Every dot is one high-priority alert. Yellow is the attack, grey is normal Windows activity.](coverage/alerts.svg)](attack-chain)
+[![Moving picture of the same attack three times. Wazuh alone: 2,099 alarms. With my rules: 105 alarms. Added up in Splunk: 2 cases to open.](coverage/attack.svg)](https://abdulmuqeetabbasi.github.io/projects/soc-lab.html#replay)
 
-The attack set off an alarm in its first second. But of all the alarms in that half hour, 96% were about normal Windows
-activity. My rules cut those false alarms from 2,007 to 6, and the attack now shows up at 23 of its 27 steps instead of 13.
+**[Play it yourself](https://abdulmuqeetabbasi.github.io/projects/soc-lab.html#replay):** watch the attack arrive, then judge six
+real alarms and see how you do.
+
+| | Wazuh alone | With my rules | Added up in Splunk |
+|---|---|---|---|
+| **What an analyst opens** | 2,099 alarms | 105 alarms | **2 cases** |
+| **About normal Windows activity** | 2,007 | 6 | none |
+| **Attack steps noticed, of 27** | 13 | **23** | not counted |
+
+I wrote these while studying this attack. Against [a second attack they had never seen](attack-chain#the-test-that-mattered), my
+Wazuh rules cut the noise again but noticed nothing extra. That score is published too, with what I changed.
+
+[![My Splunk dashboard: 196,081 events, 2 cases to open, risk per computer and the signals behind each case](splunk/dashboard-top.png)](splunk)
 
 ## The attack, step by step
 
@@ -28,17 +39,20 @@ activity. My rules cut those false alarms from 2,007 to 6, and the attack now sh
 | If you have... | Read |
 |---|---|
 | 2 minutes | [The investigation](investigation): what happened, how I know, what I would do first |
-| 5 minutes | [The unseen test](attack-chain#the-test-that-mattered): where my own rules failed, and what I changed |
+| 5 minutes | [The Splunk cases](splunk): 16 weak signals, risk points, and the mistake it found in my own report |
+| 5 more minutes | [The unseen test](attack-chain#the-test-that-mattered): where my own rules failed, and what I changed |
 | 10 minutes | [Active Directory](active-directory) and [network design](network-design): the weak spots and the fixes |
-| A Wazuh server | [The rules](attack-chain/rules), [playbooks](playbooks) and [ATT&CK coverage](coverage) |
+| Wazuh or Splunk | [The rules](attack-chain/rules), [the searches](splunk/app/blue_team_lab/default), [playbooks](playbooks) and [ATT&CK coverage](coverage) |
 
 ## What is real here
 
 - The attack is a **public recording of a staged exercise** (MITRE's APT29 scenario), not a company incident.
 - The alerts are **Wazuh's own answers**. GitHub replays 783,367 recorded events after every rule change and compares the numbers.
+- The Splunk cases are **Splunk's own answers**, run on my computer and [saved here](splunk/results.json). GitHub does not repeat
+  that part, because it would have to accept Splunk's licence.
 - The recording, my Active Directory lab and my network design are **three separate setups**. What connects them is the
   attack: each part answers one of its steps.
 - The pages say where the work falls short, including the parts that do not flatter me.
 
-**Used:** Wazuh, Sysmon, Windows event logs, MITRE ATT&CK, Active Directory, PowerShell, Python, Docker, GitHub Actions, GNS3.
+**Used:** Wazuh, Splunk (SPL, dashboards), Sysmon, Windows event logs, MITRE ATT&CK, Active Directory, PowerShell, Python, Docker, GitHub Actions, GNS3.
 [Credits](THIRD_PARTY.md).

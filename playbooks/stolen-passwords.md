@@ -8,7 +8,7 @@ Opening LSASS is not proof. A script that lists running programs raises the same
 
 | Check | Points to theft | Points to harmless |
 |---|---|---|
-| Was a thread started inside LSASS (rule 92403, Sysmon event 8) by the same program? | Yes | No |
+| Was a thread started inside LSASS (rule 92403, Sysmon event 8)? | Yes, and `StartModule` is `-`: it belongs to no file | No, or it starts from `KERNELBASE.dll` during a restart |
 | Which program opened it? | Unknown, unsigned, or in a user or temporary folder | Antivirus or a known monitoring agent |
 | Was a `.dmp` file written in the same minute (Sysmon event 11)? | Yes | No |
 | What did the same PowerShell process run (event 4104)? | `sekurlsa`, `lsadump`, `MiniDump` | `Get-Process` |

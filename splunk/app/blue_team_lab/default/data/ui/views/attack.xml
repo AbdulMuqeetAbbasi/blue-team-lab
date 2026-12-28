@@ -1,0 +1,451 @@
+<dashboard version="2" theme="dark">
+  <label>One attack, start to finish</label>
+  <definition><![CDATA[
+{
+ "title": "One attack, start to finish",
+ "description": "",
+ "visualizations": {
+  "viz_head": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "A recorded break-in, 33 minutes, four Windows computers. Each weak signal adds risk to a computer. 100 points and three stages open a case.",
+    "fontColor": "#f3f1f8",
+    "backgroundColor": "#0e1014",
+    "fontSize": "large"
+   }
+  },
+  "viz_events": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#f3f1f8",
+    "underLabel": "events read",
+    "backgroundColor": "#171b22",
+    "sparklineDisplay": "off",
+    "trendDisplay": "off",
+    "majorFontSize": 52,
+    "numberPrecision": 0,
+    "shouldUseThousandSeparators": true
+   },
+   "dataSources": {
+    "primary": "ds_events"
+   }
+  },
+  "viz_signals": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#bfadf5",
+    "underLabel": "minutes until the first case opens",
+    "backgroundColor": "#171b22",
+    "sparklineDisplay": "off",
+    "trendDisplay": "off",
+    "majorFontSize": 52,
+    "numberPrecision": 0,
+    "shouldUseThousandSeparators": true
+   },
+   "dataSources": {
+    "primary": "ds_signals"
+   }
+  },
+  "viz_open": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#e8ff63",
+    "underLabel": "cases to open",
+    "backgroundColor": "#171b22",
+    "sparklineDisplay": "off",
+    "trendDisplay": "off",
+    "majorFontSize": 52,
+    "numberPrecision": 0,
+    "shouldUseThousandSeparators": true
+   },
+   "dataSources": {
+    "primary": "ds_open"
+   }
+  },
+  "viz_minutes": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#f2a095",
+    "underLabel": "minutes from first click to files leaving",
+    "backgroundColor": "#171b22",
+    "sparklineDisplay": "off",
+    "trendDisplay": "off",
+    "majorFontSize": 52,
+    "numberPrecision": 0,
+    "shouldUseThousandSeparators": true
+   },
+   "dataSources": {
+    "primary": "ds_minutes"
+   }
+  },
+  "viz_minute": {
+   "type": "splunk.column",
+   "options": {
+    "stackMode": "stacked",
+    "seriesColorsByField": {
+     "SCRANTON": "#e8ff63",
+     "NASHUA": "#bfadf5"
+    },
+    "backgroundColor": "#171b22",
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleVisibility": "hide",
+    "columnSpacing": 3
+   },
+   "title": "Signals per minute",
+   "dataSources": {
+    "primary": "ds_minute"
+   }
+  },
+  "viz_risk": {
+   "type": "splunk.bar",
+   "options": {
+    "seriesColors": [
+     "#e8ff63"
+    ],
+    "backgroundColor": "#171b22",
+    "dataValuesDisplay": "all",
+    "legendDisplay": "off",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleVisibility": "hide"
+   },
+   "title": "Risk by computer (a case opens at 100)",
+   "dataSources": {
+    "primary": "ds_risk"
+   }
+  },
+  "viz_cases": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#171b22",
+    "showRowNumbers": false,
+    "count": 5,
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "Signals": {
+      "textOverflow": "break-word",
+      "width": 860
+     },
+     "Computer": {
+      "width": 120
+     }
+    }
+   },
+   "title": "The cases",
+   "dataSources": {
+    "primary": "ds_cases"
+   }
+  },
+  "viz_flow": {
+   "type": "splunk.sankey",
+   "options": {
+    "backgroundColor": "#171b22",
+    "linkOpacity": 0.45,
+    "colorMode": "categorical",
+    "seriesColors": [
+     "#e8ff63",
+     "#bfadf5",
+     "#efb58d",
+     "#a4c8f0",
+     "#9ddac3",
+     "#e4accb",
+     "#f2a095"
+    ]
+   },
+   "title": "What the attacker's programs started",
+   "dataSources": {
+    "primary": "ds_flow"
+   }
+  },
+  "viz_calls": {
+   "type": "splunk.area",
+   "options": {
+    "stackMode": "stacked",
+    "seriesColors": [
+     "#bfadf5",
+     "#e8ff63",
+     "#efb58d",
+     "#a4c8f0",
+     "#9ddac3"
+    ],
+    "backgroundColor": "#171b22",
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleVisibility": "hide"
+   },
+   "title": "Calls home, per 30 seconds",
+   "dataSources": {
+    "primary": "ds_calls"
+   }
+  },
+  "viz_story": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#171b22",
+    "showRowNumbers": false,
+    "count": 40,
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "Time": {
+      "width": 110
+     },
+     "Computer": {
+      "width": 130
+     },
+     "Stage": {
+      "width": 170
+     },
+     "What happened": {
+      "width": 560
+     },
+     "ATT&CK": {
+      "width": 150
+     }
+    }
+   },
+   "title": "The attack in order (first time each signal was seen, UTC)",
+   "dataSources": {
+    "primary": "ds_story"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_events": {
+   "type": "ds.search",
+   "name": "events",
+   "options": {
+    "query": "| tstats count where index=attack",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_signals": {
+   "type": "ds.search",
+   "name": "signals",
+   "options": {
+    "query": "`signals` | stats min(_time) as t by host signal tactic risk | sort 0 host t | streamstats sum(risk) as total dc(tactic) as stages by host | eventstats min(t) as start | where total>=100 AND stages>=3 | stats min(t) as opened min(start) as start | eval m=round((opened-start)/60) | table m",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_open": {
+   "type": "ds.search",
+   "name": "open",
+   "options": {
+    "query": "`cases` | search case=\"Open a case\" | stats count",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_minutes": {
+   "type": "ds.search",
+   "name": "minutes",
+   "options": {
+    "query": "`signals` | stats min(eval(if(tactic=\"Getting in\",_time,null()))) as a min(eval(if(tactic=\"Taking files\",_time,null()))) as b | eval m=round((b-a)/60) | table m",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_risk": {
+   "type": "ds.search",
+   "name": "risk",
+   "options": {
+    "query": "`cases` | append [| tstats count where index=attack by host | eval risk=0 | fields host risk] | stats max(risk) as Risk by host | sort - Risk | rename host as Computer",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_cases": {
+   "type": "ds.search",
+   "name": "cases",
+   "options": {
+    "query": "`cases` | where case=\"Open a case\" | sort - risk | eval First=strftime(first,\"%H:%M:%S\"), Last=strftime(last,\"%H:%M:%S\"), Signals=mvjoin(what,\", \") | table host risk tactics First Last Signals | rename host as Computer risk as Risk tactics as Stages",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_minute": {
+   "type": "ds.search",
+   "name": "minute",
+   "options": {
+    "query": "`signals` | bin _time span=1m | stats dc(signal) as n by _time host | timechart span=1m sum(n) by host",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_flow": {
+   "type": "ds.search",
+   "name": "flow",
+   "options": {
+    "query": "`sysmon` EventCode=1 [search `sysmon` EventCode=1 (ParentImage=\"*.scr\" OR ParentImage=\"*\\\\sdclt.exe\" OR ParentImage=\"*\\\\control.exe\" OR ParentImage=\"*\\\\PSEXESVC.exe\") | fields ParentProcessGuid | append [search `sysmon` EventCode=1 IntegrityLevel=High ParentImage=\"*\\\\control.exe\" | fields ProcessGuid | rename ProcessGuid as ParentProcessGuid] | dedup ParentProcessGuid | format] | eval from=mvindex(split(ParentImage,\"\\\\\"),-1), to=mvindex(split(Image,\"\\\\\"),-1) | where from!=to | stats count by from to",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_calls": {
+   "type": "ds.search",
+   "name": "calls",
+   "options": {
+    "query": "`sysmon` EventCode=3 Initiated=true (Image=\"C:\\\\ProgramData\\\\*\" OR Image=\"C:\\\\Windows\\\\Temp\\\\*\") NOT Image=\"C:\\\\ProgramData\\\\Microsoft\\\\*\" | eval to=DestinationIp.\":\".DestinationPort | timechart span=30s count by to",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  },
+  "ds_story": {
+   "type": "ds.search",
+   "name": "story",
+   "options": {
+    "query": "`signals` | stats min(_time) as t count as Events by host tactic name technique | sort t | eval Time=strftime(t,\"%H:%M:%S\") | table Time host tactic name technique Events | rename host as Computer tactic as Stage name as \"What happened\" technique as \"ATT&CK\"",
+    "queryParameters": {
+     "earliest": "1588388100",
+     "latest": "1588390200"
+    }
+   }
+  }
+ },
+ "defaults": {},
+ "inputs": {},
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1440,
+   "height": 1908,
+   "display": "actual-size",
+   "backgroundColor": "#0e1014"
+  },
+  "structure": [
+   {
+    "item": "viz_head",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 14,
+     "w": 1392,
+     "h": 52
+    }
+   },
+   {
+    "item": "viz_events",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 74,
+     "w": 336,
+     "h": 128
+    }
+   },
+   {
+    "item": "viz_signals",
+    "type": "block",
+    "position": {
+     "x": 376,
+     "y": 74,
+     "w": 336,
+     "h": 128
+    }
+   },
+   {
+    "item": "viz_open",
+    "type": "block",
+    "position": {
+     "x": 728,
+     "y": 74,
+     "w": 336,
+     "h": 128
+    }
+   },
+   {
+    "item": "viz_minutes",
+    "type": "block",
+    "position": {
+     "x": 1080,
+     "y": 74,
+     "w": 336,
+     "h": 128
+    }
+   },
+   {
+    "item": "viz_minute",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 218,
+     "w": 912,
+     "h": 300
+    }
+   },
+   {
+    "item": "viz_risk",
+    "type": "block",
+    "position": {
+     "x": 952,
+     "y": 218,
+     "w": 464,
+     "h": 300
+    }
+   },
+   {
+    "item": "viz_cases",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 534,
+     "w": 1392,
+     "h": 238
+    }
+   },
+   {
+    "item": "viz_flow",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 788,
+     "w": 688,
+     "h": 380
+    }
+   },
+   {
+    "item": "viz_calls",
+    "type": "block",
+    "position": {
+     "x": 728,
+     "y": 788,
+     "w": 688,
+     "h": 380
+    }
+   },
+   {
+    "item": "viz_story",
+    "type": "block",
+    "position": {
+     "x": 24,
+     "y": 1184,
+     "w": 1392,
+     "h": 700
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": true, "hideOpenInSearch": false, "hideExport": true}]]></meta>
+</dashboard>

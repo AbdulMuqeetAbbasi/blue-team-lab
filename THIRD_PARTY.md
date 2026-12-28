@@ -24,4 +24,7 @@ names and addresses, and test results.
 **The staged attacks** follow [MITRE's APT29 emulation plan](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/apt29).
 Technique names and numbers are from [MITRE ATT&CK](https://attack.mitre.org), version 20.
 
+**Splunk** is a product of [Splunk LLC](https://www.splunk.com), used here with its Free licence. No Splunk software is copied into
+this repository: `splunk/app` holds only my own searches and dashboard. Splunk has not reviewed or endorsed this work.
+
 **Wazuh** is open source software by [Wazuh, Inc.](https://wazuh.com) The tests use its official Docker image, unchanged.

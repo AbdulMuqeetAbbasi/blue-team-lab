@@ -1,11 +1,13 @@
-"""Write the coverage pages and the front-page picture from the saved results, so no number is typed by hand.
+"""Write the coverage pages and the pictures from the saved results, so no number is typed by hand.
 
-  python tools/report.py            writes coverage/README.md, coverage/navigator-layer.json and coverage/alerts.svg
+  python tools/report.py            writes coverage/README.md, coverage/navigator-layer.json, alerts.svg and attack.svg
   python tools/report.py --check    only checks that they are up to date (GitHub Actions does this)
 """
 import json
 import sys
 from pathlib import Path
+
+from picture import moving
 
 REPO = Path(__file__).resolve().parent.parent
 CHAIN = REPO / 'attack-chain'
@@ -114,7 +116,7 @@ def picture():
 
 if __name__ == '__main__':
     stale = []
-    for name, text in (('README.md', coverage()), ('navigator-layer.json', layer()), ('alerts.svg', picture())):
+    for name, text in (('README.md', coverage()), ('navigator-layer.json', layer()), ('alerts.svg', picture()), ('attack.svg', moving())):
         path = REPO / 'coverage' / name
         if '--check' in sys.argv:
             if not path.exists() or path.read_text(encoding='utf-8') != text:

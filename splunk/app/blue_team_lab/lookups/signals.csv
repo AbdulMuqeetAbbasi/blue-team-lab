@@ -1,0 +1,17 @@
+signal,name,tactic,technique,risk
+signal_screensaver_program,A .scr program was opened,Getting in,T1204.002,30
+signal_unusual_folder_connects,A program in an unusual folder went online,Remote control,T1071,20
+signal_admin_without_prompt,Admin rights without the usual prompt,Getting admin,T1548.002,40
+signal_code_in_registry,Hidden command stored in the registry,Staying,T1027.011,40
+signal_unknown_service,A service started a program with no publisher,Staying,T1543.003,25
+signal_startup_folder,Something was added to the startup folder,Staying,T1547.001,20
+signal_lsass_opened,Code in memory opened the password process,Passwords,T1003.001,20
+signal_lsass_thread,Foreign code ran inside the password process,Passwords,T1055,50
+signal_private_key_exported,A private key was exported,Passwords,T1552.004,30
+signal_fake_sysinternals,A fake Sysinternals tool ran,Hiding,T1036.005,40
+signal_files_wiped,Files were wiped for good,Hiding,T1070.004,20
+signal_keys_recorded,A script read the keyboard,Spying,T1056.001,40
+signal_remote_powershell,PowerShell was run on another computer,Spreading,T1021.006,15
+signal_psexec_program,Another computer started a program here,Spreading,T1569.002,30
+signal_locked_archive,Files were packed with a password,Taking files,T1560.001,30
+signal_web_folder_on_address,A web folder was opened on a bare address,Taking files,T1048.003,30

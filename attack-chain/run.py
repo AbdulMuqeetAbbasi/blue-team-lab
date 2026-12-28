@@ -14,6 +14,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,17 +36,17 @@ def sha(path):
     return hashlib.sha256(Path(path).read_text(encoding='utf-8').encode()).hexdigest()
 
 
-def save(name, result, check):
+def save(name, result, check, indent=1):
     path = HERE / 'results' / name
     if check:
         saved = json.loads(path.read_text(encoding='utf-8'))
-        saved.pop('date'), result.pop('date')
+        saved.pop('date', None), result.pop('date', None)
         if saved != json.loads(json.dumps(result)):
             sys.exit(f'The result differs from the saved {path.name}.')
         print(f'Same result as the saved {path.name}.')
         return
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+    path.write_text(json.dumps(result, indent=indent, ensure_ascii=False, separators=None if indent else (',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 
 def tests(check):
@@ -97,6 +98,26 @@ def attack_events(events, steps, programs):
     return keys
 
 
+def alarm_list(lines, steps):
+    """Every high-priority alarm, small enough for a web page: seconds after the start, computer, level, rule, text, attack or not, step."""
+    owner = {tuple(item): step['id'] for step in reversed(steps) for item in step['evidence']}
+    start, computers, texts = min(line[0] for rows in lines.values() for line in rows)[:16] + ':00', [], []
+    result = {'start': start + 'Z', 'high': HIGH, 'computers': computers, 'texts': texts}
+
+    def number(items, item):
+        if item not in items:
+            items.append(item)
+        return items.index(item)
+
+    for name, rows in lines.items():
+        result[name] = []
+        for when, key, mark, rule in sorted(rows, key=lambda row: row[:3]):
+            seconds = (datetime.fromisoformat(when.rstrip('Z')[:23]) - datetime.fromisoformat(start)).total_seconds()
+            words = rule['description'].replace('\\\\', '\\').replace('\\"', '"')
+            result[name].append([round(seconds, 3), number(computers, key[0]), rule['level'], int(rule['id']), number(texts, words), int(mark == '#'), owner.get(key, 0)])
+    return result
+
+
 def replay(day, path, check):
     plan = json.loads((HERE / day / 'steps.json').read_text(encoding='utf-8'))
     steps, sha256 = plan['steps'], plan['recording']['sha256']
@@ -105,7 +126,7 @@ def replay(day, path, check):
     attack = attack_events([{k: v for k, v in e.items() if k in fields} for e in recording.read(path, sha256)], steps, plan['programs'])
     result = {'recording': plan['recording'], 'image': wazuh_lab.IMAGE,
               'date': time.strftime('%Y-%m-%d'), 'sha256': {p.name: sha(p) for p in RULES}}
-    best = {}
+    best, lines = {}, {}
 
     def answers(name, rules):
         return wazuh_lab.run((recording.message(e) for e in recording.read(path, sha256)), rules, f'{wazuh_lab.NAME}-{name}')
@@ -123,12 +144,12 @@ def replay(day, path, check):
                 found[key] = rule
             if rule['level'] >= HIGH:
                 high['attack' if key in attack else 'other'] += 1
-                line.append((system['systemTime'], key, '#' if key in attack else '.'))
+                line.append((system['systemTime'], key, '#' if key in attack else '.', rule))
                 if key not in attack:
                     noise[rule['id']] += 1
-        best[name] = found
+        best[name], lines[name] = found, line
         result[name] = {'alerts': len(alerts), 'high': sum(high.values()), 'high_attack': high['attack'], 'high_other': high['other'],
-                        'high_other_by_rule': dict(sorted(noise.items())), 'high_in_time_order': ''.join(mark for _, _, mark in sorted(line))}
+                        'high_other_by_rule': dict(sorted(noise.items())), 'high_in_time_order': ''.join(mark for _, _, mark, _ in sorted(line, key=lambda row: row[:3]))}
         print(f"{name:6} {len(alerts)} alerts, {sum(high.values())} high priority: {high['attack']} from the attack, {high['other']} from normal activity")
     result['steps'] = []
     for step in steps:
@@ -143,6 +164,8 @@ def replay(day, path, check):
         result[name]['steps_high'] = sum(row[name]['level'] >= HIGH for row in result['steps'])
         print(f"{name:6} {result[name]['steps_high']} of {len(steps)} attack steps raise a high-priority alert")
     save(f'{day}.json', result, check)
+    if day == 'day1':  # the picture on the front page and the playable version use these
+        save('day1-alarms.json', alarm_list(lines, steps), check, indent=None)
 
 
 if __name__ == '__main__':
