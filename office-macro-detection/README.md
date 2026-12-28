@@ -5,6 +5,10 @@ strong early warning. These three Wazuh rules read Sysmon process events (Event 
 
 **Result:** 16 test events replayed through Wazuh 4.14.1. All 8 that should alert did, and all 8 harmless ones stayed quiet.
 
+[![The rules demo: an encoded PowerShell command started by Word](rules-demo.png)](https://abdulmuqeetabbasi.github.io/projects/soc-lab.html#try)
+
+Try the rules in your browser: [Fire the rules](https://abdulmuqeetabbasi.github.io/projects/soc-lab.html#try)
+
 ## The rules
 
 | Rule | Level | Fires when an Office app starts PowerShell and... | MITRE ATT&CK |
