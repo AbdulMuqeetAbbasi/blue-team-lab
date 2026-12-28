@@ -1,0 +1,432 @@
+{
+ "name": "Blue Team Lab coverage",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Techniques used in two recorded attacks and the best alert each one raised in Wazuh.",
+ "techniques": [
+  {
+   "techniqueID": "T1003.001",
+   "color": "#e8ff63",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 12: Passwords are taken from LSASS memory (level 15, rule 100237)\nSecond attack, step 17: The domain's master key (krbtgt) is stolen (level 15, rule 100237)"
+  },
+  {
+   "techniqueID": "T1003.002",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 14: Password hashes are dumped by code injected into LSASS (level 14, rule 100211)"
+  },
+  {
+   "techniqueID": "T1018",
+   "color": "#bfadf5",
+   "score": 6,
+   "showSubtechniques": true,
+   "comment": "First attack, step 20: The domain is searched for other computers (level 6, rule 92103)\nSecond attack, step 14: The domain controller and user IDs are looked up (level 6, rule 92103)"
+  },
+  {
+   "techniqueID": "T1021.002",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 22: PsExec starts the attacker's program there (level 13, rule 100221)"
+  },
+  {
+   "techniqueID": "T1021.006",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 21: PowerShell runs remotely on a second computer (level 14, rule 91823)\nSecond attack, step 15: The attacker enters the domain controller with a stolen password (level none)\nSecond attack, step 25: A new account is created on another computer (level 12, rule 92040)"
+  },
+  {
+   "techniqueID": "T1027",
+   "color": "#e8ff63",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 11: A password tool is hidden in WMI and downloaded (level 15, rule 100236)"
+  },
+  {
+   "techniqueID": "T1027.011",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 10: An encoded command is hidden in the registry (level 14, rule 100216)"
+  },
+  {
+   "techniqueID": "T1033",
+   "color": "#bfadf5",
+   "score": 6,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 8: Computer, domain, user and running programs are listed (level 4, rule 91829)\nSecond attack, step 14: The domain controller and user IDs are looked up (level 6, rule 92103)"
+  },
+  {
+   "techniqueID": "T1036.002",
+   "color": "#9ddac3",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 1: A disguised program is opened as if it were a document (level 15, rule 92064)"
+  },
+  {
+   "techniqueID": "T1036.004",
+   "color": "#bfadf5",
+   "score": 5,
+   "showSubtechniques": true,
+   "comment": "First attack, step 9: A fake Java service is installed (level 5, rule 61138)"
+  },
+  {
+   "techniqueID": "T1036.005",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 12: A fake accesschk.exe collects saved passwords (level 13, rule 100218)"
+  },
+  {
+   "techniqueID": "T1047",
+   "color": "#e8ff63",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 11: A password tool is hidden in WMI and downloaded (level 15, rule 100236)"
+  },
+  {
+   "techniqueID": "T1048.003",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 19: The archive leaves through a web folder (WebDAV) (level 13, rule 100226)"
+  },
+  {
+   "techniqueID": "T1055",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 14: Password hashes are dumped by code injected into LSASS (level 14, rule 100211)"
+  },
+  {
+   "techniqueID": "T1056.001",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 17: Keystrokes are recorded (level 14, rule 100213)"
+  },
+  {
+   "techniqueID": "T1057",
+   "color": "#bfadf5",
+   "score": 4,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 8: Computer, domain, user and running programs are listed (level 4, rule 91829)"
+  },
+  {
+   "techniqueID": "T1059.001",
+   "color": "#9ddac3",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 3: It opens a command shell and PowerShell (level 15, rule 92060)\nFirst attack, step 27: At the next sign-in, the hidden registry command runs (level 13, rule 100217)\nSecond attack, step 1: A shortcut starts PowerShell code hidden inside a web page file (level 14, rule 100227)"
+  },
+  {
+   "techniqueID": "T1059.003",
+   "color": "#9ddac3",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 3: It opens a command shell and PowerShell (level 15, rule 92060)"
+  },
+  {
+   "techniqueID": "T1070.004",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "First attack, step 8: Files are wiped with SDelete (level 12, rule 100219)\nFirst attack, step 25: Files are wiped again (level 12, rule 100219)\nSecond attack, step 21: Files are wiped by a tool that runs only in memory (level none)"
+  },
+  {
+   "techniqueID": "T1070.006",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 6: The library gets a false file date (level 12, rule 100232)"
+  },
+  {
+   "techniqueID": "T1071",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 23: That program calls the attacker again and again (level 13, rule 100224)"
+  },
+  {
+   "techniqueID": "T1071.001",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 5: PowerShell keeps calling the attacker over HTTPS (level 13, rule 100234)\nSecond attack, step 23: At sign-in the library starts and calls the attacker (level 13, rule 100230)"
+  },
+  {
+   "techniqueID": "T1074.001",
+   "color": "#bfadf5",
+   "score": 10,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 19: Files are copied together and zipped (level 10, rule 91846)"
+  },
+  {
+   "techniqueID": "T1078",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 22: PsExec starts the attacker's program there (level 13, rule 100221)"
+  },
+  {
+   "techniqueID": "T1078.002",
+   "color": "#efb58d",
+   "score": 0,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 15: The attacker enters the domain controller with a stolen password (level none)"
+  },
+  {
+   "techniqueID": "T1082",
+   "color": "#bfadf5",
+   "score": 4,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 8: Computer, domain, user and running programs are listed (level 4, rule 91829)"
+  },
+  {
+   "techniqueID": "T1105",
+   "color": "#e8ff63",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 7: A tool kit is downloaded (level 14, rule 92212)\nSecond attack, step 3: A malicious library is unpacked with certutil (level 12, rule 100228)\nSecond attack, step 11: A password tool is hidden in WMI and downloaded (level 15, rule 100236)"
+  },
+  {
+   "techniqueID": "T1106",
+   "color": "#bfadf5",
+   "score": 4,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 8: Computer, domain, user and running programs are listed (level 4, rule 91829)"
+  },
+  {
+   "techniqueID": "T1112",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 5: The registry is prepared to skip the admin prompt (UAC) (level 12, rule 92305)\nSecond attack, step 9: The registry is prepared to skip the admin prompt (UAC) (level 14, rule 100216)"
+  },
+  {
+   "techniqueID": "T1113",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 15: The screen is recorded (level 14, rule 91803)"
+  },
+  {
+   "techniqueID": "T1114.001",
+   "color": "#bfadf5",
+   "score": 10,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 18: The mailbox is read through Outlook (level 10, rule 91845)"
+  },
+  {
+   "techniqueID": "T1115",
+   "color": "#bfadf5",
+   "score": 8,
+   "showSubtechniques": true,
+   "comment": "First attack, step 16: The clipboard is read (level 8, rule 100214)"
+  },
+  {
+   "techniqueID": "T1119",
+   "color": "#efb58d",
+   "score": 0,
+   "showSubtechniques": true,
+   "comment": "First attack, step 4: Documents are collected into Draft.Zip (level none)"
+  },
+  {
+   "techniqueID": "T1136.001",
+   "color": "#9ddac3",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 25: A new account is created on another computer (level 12, rule 92040)"
+  },
+  {
+   "techniqueID": "T1140",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 3: A malicious library is unpacked with certutil (level 12, rule 100228)"
+  },
+  {
+   "techniqueID": "T1204.002",
+   "color": "#9ddac3",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 1: A disguised program is opened as if it were a document (level 15, rule 92064)\nSecond attack, step 1: A shortcut starts PowerShell code hidden inside a web page file (level 14, rule 100227)"
+  },
+  {
+   "techniqueID": "T1218.011",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 23: At sign-in the library starts and calls the attacker (level 13, rule 100230)"
+  },
+  {
+   "techniqueID": "T1497.001",
+   "color": "#bfadf5",
+   "score": 4,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 2: The code checks that it is not in an analyst's virtual machine (level 4, rule 91838)"
+  },
+  {
+   "techniqueID": "T1518",
+   "color": "#bfadf5",
+   "score": 6,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 7: Antivirus and installed programs are listed (level 6, rule 91835)"
+  },
+  {
+   "techniqueID": "T1518.001",
+   "color": "#bfadf5",
+   "score": 6,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 7: Antivirus and installed programs are listed (level 6, rule 91835)"
+  },
+  {
+   "techniqueID": "T1543.003",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "First attack, step 9: A fake Java service is installed (level 5, rule 61138)\nFirst attack, step 26: After a restart, the fake Java service runs by itself (level 12, rule 100215)"
+  },
+  {
+   "techniqueID": "T1546.003",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 13: A WMI event is set to run hidden PowerShell (level 14, rule 89502)\nSecond attack, step 22: After a restart, WMI starts the hidden PowerShell as SYSTEM (level 13, rule 100231)"
+  },
+  {
+   "techniqueID": "T1547.001",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 11: A shortcut is placed in the startup folder (level 14, rule 92226)\nFirst attack, step 27: At the next sign-in, the hidden registry command runs (level 13, rule 100217)\nSecond attack, step 4: The library is set to start at every sign-in (level 13, rule 100229)\nSecond attack, step 23: At sign-in the library starts and calls the attacker (level 13, rule 100230)"
+  },
+  {
+   "techniqueID": "T1547.009",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 11: A shortcut is placed in the startup folder (level 14, rule 92226)"
+  },
+  {
+   "techniqueID": "T1548.002",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 5: The registry is prepared to skip the admin prompt (UAC) (level 12, rule 92305)\nFirst attack, step 6: PowerShell starts with admin rights, without a prompt (level 14, rule 92062)\nSecond attack, step 9: The registry is prepared to skip the admin prompt (UAC) (level 14, rule 100216)\nSecond attack, step 10: PowerShell starts with admin rights, without a prompt (level 14, rule 92062)"
+  },
+  {
+   "techniqueID": "T1552.004",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "First attack, step 13: A private key is exported (level 12, rule 100212)"
+  },
+  {
+   "techniqueID": "T1555.003",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 12: A fake accesschk.exe collects saved passwords (level 13, rule 100218)"
+  },
+  {
+   "techniqueID": "T1558.001",
+   "color": "#e8ff63",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 24: A golden ticket is forged with the stolen key (level 15, rule 100236)"
+  },
+  {
+   "techniqueID": "T1560.001",
+   "color": "#9ddac3",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "First attack, step 4: Documents are collected into Draft.Zip (level none)\nFirst attack, step 18: Files are packed into OfficeSupplies.7z (level 14, rule 92212)\nFirst attack, step 24: Files are packed with a password (level 12, rule 100225)"
+  },
+  {
+   "techniqueID": "T1560.002",
+   "color": "#bfadf5",
+   "score": 10,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 19: Files are copied together and zipped (level 10, rule 91846)"
+  },
+  {
+   "techniqueID": "T1564.004",
+   "color": "#e8ff63",
+   "score": 14,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 1: A shortcut starts PowerShell code hidden inside a web page file (level 14, rule 100227)"
+  },
+  {
+   "techniqueID": "T1567.002",
+   "color": "#9ddac3",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 20: The archive is sent to a private OneDrive (level 12, rule 92038)"
+  },
+  {
+   "techniqueID": "T1569.002",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "First attack, step 22: PsExec starts the attacker's program there (level 13, rule 100221)"
+  },
+  {
+   "techniqueID": "T1570",
+   "color": "#e8ff63",
+   "score": 12,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 16: The password tool is copied to the domain controller (level 12, rule 100235)"
+  },
+  {
+   "techniqueID": "T1571",
+   "color": "#9ddac3",
+   "score": 15,
+   "showSubtechniques": true,
+   "comment": "First attack, step 2: It connects to the attacker on an unusual port (1234) (level 15, rule 92104)\nFirst attack, step 23: That program calls the attacker again and again (level 13, rule 100224)"
+  },
+  {
+   "techniqueID": "T1573",
+   "color": "#e8ff63",
+   "score": 13,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 5: PowerShell keeps calling the attacker over HTTPS (level 13, rule 100234)"
+  },
+  {
+   "techniqueID": "T1620",
+   "color": "#efb58d",
+   "score": 0,
+   "showSubtechniques": true,
+   "comment": "Second attack, step 21: Files are wiped by a tool that runs only in memory (level none)"
+  }
+ ],
+ "legendItems": [
+  {
+   "label": "High-priority alert from my rules",
+   "color": "#e8ff63"
+  },
+  {
+   "label": "High-priority alert from Wazuh",
+   "color": "#9ddac3"
+  },
+  {
+   "label": "Logged, but low priority",
+   "color": "#bfadf5"
+  },
+  {
+   "label": "No alert",
+   "color": "#efb58d"
+  }
+ ],
+ "showTacticRowBackground": false,
+ "selectTechniquesAcrossTactics": true,
+ "selectSubtechniquesWithParent": false
+}

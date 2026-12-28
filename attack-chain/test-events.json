@@ -10,7 +10,7 @@
    "data": {
     "SourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
     "TargetImage": "C:\\Windows\\Explorer.EXE",
-    "GrantedAccess": "0x40",
+    "GrantedAccess": "0x1478",
     "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
    }
   },
@@ -492,11 +492,11 @@
   },
   {
    "id": "temp-beacon",
-   "title": "A program in the temporary folder calls one address 50 times",
+   "title": "A program in the temporary folder keeps calling one address",
    "expect": 100224,
    "log": "sysmon",
    "event_id": 3,
-   "repeat": 50,
+   "repeat": 60,
    "data": {
     "Image": "C:\\Windows\\Temp\\tool.exe",
     "User": "LAB\\user",
@@ -594,6 +594,323 @@
     "CommandLine": "rundll32.exe C:\\Windows\\system32\\davclnt.dll,DavSetCookie files.example.com@SSL https://files.example.com/team",
     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
     "ParentCommandLine": "C:\\Windows\\System32\\svchost.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "explorer-question",
+   "title": "An agent asks Explorer for basic information",
+   "expect": 100204,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Program Files\\Agent\\agent.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x1400",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "explorer-installed",
+   "title": "An installed program shares handles with Explorer",
+   "expect": 100205,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Users\\user\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x40",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "explorer-temp",
+   "title": "A program in the temporary folder does the same",
+   "expect": 92910,
+   "log": "sysmon",
+   "event_id": 10,
+   "data": {
+    "SourceImage": "C:\\Users\\user\\AppData\\Local\\Temp\\update.exe",
+    "TargetImage": "C:\\Windows\\Explorer.EXE",
+    "GrantedAccess": "0x40",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9c584|C:\\Windows\\System32\\KERNELBASE.dll+2732e"
+   }
+  },
+  {
+   "id": "hidden-stream",
+   "title": "A script runs code hidden behind another file",
+   "expect": 100227,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "Get-Content '.\\report.html' -Stream notes | IEX",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "stream-read",
+   "title": "Harmless: a script checks where a download came from",
+   "expect": null,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "Get-Content .\\setup.exe -Stream Zone.Identifier",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "certutil-decode",
+   "title": "PowerShell unpacks a hidden file with certutil",
+   "expect": 100228,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "\"C:\\windows\\system32\\certutil.exe\" -decode blob C:\\Users\\user\\AppData\\Roaming\\data.bin",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "certutil-hash",
+   "title": "Harmless: certutil checks a file hash",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "certutil.exe -hashfile C:\\Users\\user\\Downloads\\setup.exe SHA256",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "run-library",
+   "title": "Sign-in autostart loads a library from a user folder",
+   "expect": 100229,
+   "log": "sysmon",
+   "event_id": 13,
+   "data": {
+    "EventType": "SetValue",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetObject": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1107\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Cache",
+    "Details": "C:\\windows\\system32\\rundll32.exe C:\\Users\\user\\AppData\\Roaming\\data.bin,Start"
+   }
+  },
+  {
+   "id": "run-app",
+   "title": "Harmless: a chat app starts at sign-in",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 13,
+   "data": {
+    "EventType": "SetValue",
+    "Image": "C:\\Users\\user\\AppData\\Local\\Chat\\chat.exe",
+    "TargetObject": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1107\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Chat",
+    "Details": "C:\\Users\\user\\AppData\\Local\\Chat\\chat.exe --minimized"
+   }
+  },
+  {
+   "id": "rundll-user",
+   "title": "Rundll32 loads a library from a user folder",
+   "expect": 100230,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "\"C:\\Windows\\System32\\rundll32.exe\" C:\\Users\\user\\AppData\\Roaming\\data.bin,Start",
+    "ParentImage": "C:\\Windows\\Explorer.EXE",
+    "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "rundll-windows",
+   "title": "Harmless: rundll32 opens a Windows settings page",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "rundll32.exe shell32.dll,Control_RunDLL desk.cpl",
+    "ParentImage": "C:\\Windows\\Explorer.EXE",
+    "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "wmi-encoded",
+   "title": "WMI starts PowerShell with an encoded command",
+   "expect": 100231,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell -exec bypass -windowstyle hidden -e QQBCAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIA",
+    "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "wmi-script",
+   "title": "Harmless: WMI starts an inventory script",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "Company": "Microsoft Corporation",
+    "Description": "-",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell -File C:\\Scripts\\inventory.ps1",
+    "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "IntegrityLevel": "Medium",
+    "User": "LAB\\user"
+   }
+  },
+  {
+   "id": "timestomp",
+   "title": "PowerShell gives a file a false creation date",
+   "expect": 100232,
+   "log": "sysmon",
+   "event_id": 2,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetFilename": "C:\\Users\\user\\AppData\\Roaming\\data.bin",
+    "CreationUtcTime": "2002-02-01 23:02:02.000",
+    "PreviousCreationUtcTime": "2026-12-29 09:00:00.000"
+   }
+  },
+  {
+   "id": "installer-date",
+   "title": "Harmless: an installer sets file dates",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 2,
+   "data": {
+    "Image": "C:\\Windows\\System32\\msiexec.exe",
+    "TargetFilename": "C:\\Program Files\\Vendor\\app.dll",
+    "CreationUtcTime": "2026-01-01 00:00:00.000",
+    "PreviousCreationUtcTime": "2026-12-29 09:00:00.000"
+   }
+  },
+  {
+   "id": "powershell-beacon",
+   "title": "PowerShell keeps calling one address",
+   "expect": 100234,
+   "log": "sysmon",
+   "event_id": 3,
+   "repeat": 60,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "User": "LAB\\user",
+    "Protocol": "tcp",
+    "Initiated": "true",
+    "SourceIp": "192.0.2.10",
+    "SourcePort": "50000",
+    "DestinationIp": "198.51.100.9",
+    "DestinationPort": "443"
+   }
+  },
+  {
+   "id": "powershell-few-calls",
+   "title": "Harmless: a script connects three times",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 3,
+   "repeat": 3,
+   "data": {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "User": "LAB\\user",
+    "Protocol": "tcp",
+    "Initiated": "true",
+    "SourceIp": "192.0.2.10",
+    "SourcePort": "50000",
+    "DestinationIp": "198.51.100.10",
+    "DestinationPort": "443"
+   }
+  },
+  {
+   "id": "remote-copy",
+   "title": "Remote PowerShell copies a program into the Windows folder",
+   "expect": 100235,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\wsmprovhost.exe",
+    "TargetFilename": "C:\\Windows\\System32\\tool.exe"
+   }
+  },
+  {
+   "id": "remote-log",
+   "title": "Harmless: remote PowerShell writes a log file",
+   "expect": null,
+   "log": "sysmon",
+   "event_id": 11,
+   "data": {
+    "Image": "C:\\Windows\\System32\\wsmprovhost.exe",
+    "TargetFilename": "C:\\Logs\\patching.log"
+   }
+  },
+  {
+   "id": "mimikatz-script",
+   "title": "A script contains a Mimikatz command",
+   "expect": 100236,
+   "log": "powershell",
+   "event_id": 4104,
+   "data": {
+    "MessageNumber": "1",
+    "MessageTotal": "1",
+    "ScriptBlockText": "Invoke-Tool -Command 'kerberos::golden /domain:lab.example'",
+    "ScriptBlockId": "8d4b3a2e-52b7-4d1e-9d3b-0a4f6f0a1c11",
+    "Path": "-"
+   }
+  },
+  {
+   "id": "mimikatz-renamed",
+   "title": "A renamed Mimikatz is started",
+   "expect": 100237,
+   "log": "sysmon",
+   "event_id": 1,
+   "data": {
+    "Image": "C:\\Windows\\System32\\m.exe",
+    "Company": "-",
+    "Description": "-",
+    "OriginalFileName": "-",
+    "CommandLine": "m.exe privilege::debug sekurlsa::logonpasswords exit",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
     "IntegrityLevel": "Medium",
     "User": "LAB\\user"
    }

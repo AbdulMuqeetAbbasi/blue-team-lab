@@ -1,7 +1,7 @@
 # Investigation: from one click to stolen files in 13 minutes
 
-A user opened what looked like a document. Thirteen minutes later their files were leaving the network, and five
-minutes after that the attacker was running programs on a second computer. This report follows the attack through
+A user opened what looked like a document. Thirteen minutes later their files were leaving the network, and within
+another minute the attacker was running commands on a second computer. This report follows the attack through
 the logs, shows what the alerts said at each point, and lists what should have stopped it.
 
 > **What this is.** The logs are a public recording of a staged attack: the first day of MITRE's APT29 exercise,
@@ -21,8 +21,9 @@ the logs, shows what the alerts said at each point, and lists what should have s
 ## The main finding: it was not missed, it was buried
 
 Wazuh's own rules raised a level 15 alert the moment the fake document was opened. In the same 33 minutes they also
-raised **2,007 high-priority alerts about normal Windows activity**, against 92 about the attack. An analyst opening
-alerts at random would have needed about 23 tries to reach a real one.
+raised **2,007 high-priority alerts about normal Windows activity**, against 92 about the attack. That is 22 false alarms for
+every real one. The recording starts together with the attack, so here the first real alarms sat on top. On a working day, the
+analyst would already be sitting in front of a queue full of the other kind.
 
 So the first fix was not another detection. It was [four small tuning rules](../attack-chain/rules/tuning.xml) that
 bring those 2,007 down to 7. The new detections came second.

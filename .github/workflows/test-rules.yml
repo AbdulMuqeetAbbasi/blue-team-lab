@@ -1,0 +1,51 @@
+# Runs every rule in a real Wazuh server and compares the answers with the results published in this repository.
+name: Rules tested in Wazuh
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.xml', '**.py', '**.json', '.github/workflows/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  events:
+    name: Written events
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker pull --quiet wazuh/wazuh-manager:4.14.1
+      - name: Attack and Active Directory rules
+        run: python3 attack-chain/run.py tests --check
+      - name: Office macro rules
+        run: python3 office-macro-detection/run_in_wazuh.py
+      - name: Coverage pages match the results
+        run: python3 tools/report.py --check
+
+  recordings:
+    name: Recorded attack, ${{ matrix.day }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        day: [day1, day2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker pull --quiet wazuh/wazuh-manager:4.14.1
+      - name: Download the public recording
+        run: curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/attack.zip" "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["recording"]["url"])' "attack-chain/${{ matrix.day }}/steps.json")"
+      - name: Replay it with and without the rules
+        run: python3 attack-chain/run.py replay "${{ matrix.day }}" "$RUNNER_TEMP/attack.zip" --check

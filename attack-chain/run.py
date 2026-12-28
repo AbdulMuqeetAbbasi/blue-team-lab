@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,7 +22,7 @@ sys.path[:0] = [str(REPO / 'tools'), str(HERE)]
 import recording  # noqa: E402
 import wazuh_lab  # noqa: E402
 
-RULES = [REPO / 'office-macro-detection/office-powershell.xml', HERE / 'rules/tuning.xml', HERE / 'rules/intrusion.xml',
+RULES = [REPO / 'office-macro-detection/office-powershell.xml', HERE / 'rules/tuning.xml', HERE / 'rules/intrusion.xml', HERE / 'rules/lessons.xml',
          REPO / 'active-directory/rules/ad-attacks.xml']
 TESTS = [HERE / 'test-events.json', REPO / 'active-directory/test-events.json']
 HIGH = 12  # the level at which Wazuh sends an email in its default setup
@@ -105,10 +106,16 @@ def replay(day, path, check):
     result = {'recording': plan['recording'], 'image': wazuh_lab.IMAGE,
               'date': time.strftime('%Y-%m-%d'), 'sha256': {p.name: sha(p) for p in RULES}}
     best = {}
-    for name, rules in (('before', []), ('after', RULES)):
-        counts, alerts = wazuh_lab.run((recording.message(e) for e in recording.read(path, sha256)), rules)
+
+    def answers(name, rules):
+        return wazuh_lab.run((recording.message(e) for e in recording.read(path, sha256)), rules, f'{wazuh_lab.NAME}-{name}')
+
+    with ThreadPoolExecutor(2) as pool:
+        runs = {name: pool.submit(answers, name, rules) for name, rules in (('before', []), ('after', RULES))}
+    for name, work in runs.items():
+        counts, alerts = work.result()
         result['recording']['events'] = counts['sent']
-        found, high, noise = {}, collections.Counter(), collections.Counter()
+        found, high, noise, line = {}, collections.Counter(), collections.Counter(), []
         for alert in alerts:
             system, rule = alert['data']['win']['system'], alert['rule']
             key = (system['computer'].split('.')[0], system['channel'], int(system['eventRecordID']))
@@ -116,11 +123,12 @@ def replay(day, path, check):
                 found[key] = rule
             if rule['level'] >= HIGH:
                 high['attack' if key in attack else 'other'] += 1
+                line.append((system['systemTime'], key, '#' if key in attack else '.'))
                 if key not in attack:
                     noise[rule['id']] += 1
         best[name] = found
         result[name] = {'alerts': len(alerts), 'high': sum(high.values()), 'high_attack': high['attack'], 'high_other': high['other'],
-                        'high_other_by_rule': dict(sorted(noise.items()))}
+                        'high_other_by_rule': dict(sorted(noise.items())), 'high_in_time_order': ''.join(mark for _, _, mark in sorted(line))}
         print(f"{name:6} {len(alerts)} alerts, {sum(high.values())} high priority: {high['attack']} from the attack, {high['other']} from normal activity")
     result['steps'] = []
     for step in steps:

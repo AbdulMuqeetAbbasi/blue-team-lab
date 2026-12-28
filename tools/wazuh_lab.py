@@ -18,7 +18,8 @@ INSIDE = r'''
 import json, os, socket, subprocess, sys, time
 home = '/var/ossec/'
 with open(home + 'etc/local_internal_options.conf', 'a') as options:
-    options.write('\nanalysisd.state_interval=1\n')
+    # One thread each keeps events in order, so rules that count events give the same answer every time.
+    options.write('\nanalysisd.state_interval=1\nanalysisd.decode_winevt_threads=1\nanalysisd.rule_matching_threads=1\n')
 check = subprocess.run([home + 'bin/wazuh-analysisd', '-t'], capture_output=True, text=True)
 if check.returncode or 'WARNING' in check.stderr:
     sys.exit('Wazuh complained about the rules:\n' + check.stdout + check.stderr)
@@ -99,25 +100,25 @@ def docker(*args, **options):
     return subprocess.run(['docker', *args], capture_output=True, text=True, encoding='utf-8', **options)
 
 
-def run(messages, rule_files):
-    """messages: an iterable of {'Message', 'Event'}. Returns (counts, alerts)."""
-    started = docker('run', '-d', '--rm', '--name', NAME, '--network', 'none', '--memory', '1500m', '--cpus', '3',
+def run(messages, rule_files, name=NAME):
+    """messages: an iterable of {'Message', 'Event'}. Returns (counts, alerts). Use another name to run two at once."""
+    started = docker('run', '-d', '--rm', '--name', name, '--network', 'none', '--memory', '1500m', '--cpus', '2',
                      '--entrypoint', 'sleep', IMAGE, '1500')
     if started.returncode:
         sys.exit(started.stderr)
     try:
-        prepared = docker('exec', NAME, 'bash', '/etc/cont-init.d/0-wazuh-init')  # the image's own first-start setup
+        prepared = docker('exec', name, 'bash', '/etc/cont-init.d/0-wazuh-init')  # the image's own first-start setup
         if prepared.returncode:
             sys.exit(prepared.stdout + prepared.stderr)
         for path in map(Path, rule_files):
             target = f'/var/ossec/etc/rules/{path.name}'
-            copied = docker('cp', str(path), f'{NAME}:{target}')
+            copied = docker('cp', str(path), f'{name}:{target}')
             if copied.returncode:
                 sys.exit(copied.stderr)
-            docker('exec', NAME, 'chown', 'wazuh:wazuh', target)
+            docker('exec', name, 'chown', 'wazuh:wazuh', target)
         # Alerts go through a file: the pipe would fill up while events are still being sent.
-        docker('exec', '-i', NAME, 'sh', '-c', 'cat > /tmp/send.py', input=INSIDE)
-        work = subprocess.Popen(['docker', 'exec', '-i', NAME, 'sh', '-c', '/var/ossec/framework/python/bin/python3 /tmp/send.py > /tmp/out.jsonl'],
+        docker('exec', '-i', name, 'sh', '-c', 'cat > /tmp/send.py', input=INSIDE)
+        work = subprocess.Popen(['docker', 'exec', '-i', name, 'sh', '-c', '/var/ossec/framework/python/bin/python3 /tmp/send.py > /tmp/out.jsonl'],
                                 stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8')
         try:
             for message in messages:
@@ -128,9 +129,9 @@ def run(messages, rule_files):
         errors = work.stderr.read()
         if work.wait():
             sys.exit(errors)
-        lines = docker('exec', NAME, 'cat', '/tmp/out.jsonl').stdout.splitlines()
+        lines = docker('exec', name, 'cat', '/tmp/out.jsonl').stdout.splitlines()
     finally:
-        docker('rm', '-f', NAME)
+        docker('rm', '-f', name)
     counts = json.loads(lines[0])
     if counts['processed'] < counts['sent'] or counts['dropped']:
         sys.exit(f'Wazuh did not process every event, so the result would be wrong: {counts}')

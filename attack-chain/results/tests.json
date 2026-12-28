@@ -5,10 +5,11 @@
   "office-powershell.xml": "27f9efec2b02cd814f4676e74c2d041d2db65bff59276f5ac113d2cbf43f3e61",
   "tuning.xml": "ce1e68258fec73f1af2a5dd4474e36583cf6a6bad383484d472e414e9bef2705",
   "intrusion.xml": "e73f5d46a6170901f37ca50c449730ab3867f0df78b4ad550b374c276c5fad17",
+  "lessons.xml": "d7fd8874849fa92c0e9bb7a2b7b22daf265bd0bc5c29b99a4c6c0cf420bb61ea",
   "ad-attacks.xml": "d4cf48709b5b97504db6de7149da01f7c3cc0fda26ae1e17e169411ff8fa5d7f"
  },
- "events": 47,
- "harmless": 19,
+ "events": 68,
+ "harmless": 27,
  "results": [
   {
    "id": "explorer-by-service",
@@ -243,6 +244,132 @@
    "expected": null,
    "rule": null,
    "level": 0
+  },
+  {
+   "id": "explorer-question",
+   "expected": 100204,
+   "rule": 100204,
+   "level": 3
+  },
+  {
+   "id": "explorer-installed",
+   "expected": 100205,
+   "rule": 100205,
+   "level": 3
+  },
+  {
+   "id": "explorer-temp",
+   "expected": 92910,
+   "rule": 92910,
+   "level": 12
+  },
+  {
+   "id": "hidden-stream",
+   "expected": 100227,
+   "rule": 100227,
+   "level": 14
+  },
+  {
+   "id": "stream-read",
+   "expected": null,
+   "rule": 91837,
+   "level": 4
+  },
+  {
+   "id": "certutil-decode",
+   "expected": 100228,
+   "rule": 100228,
+   "level": 12
+  },
+  {
+   "id": "certutil-hash",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "run-library",
+   "expected": 100229,
+   "rule": 100229,
+   "level": 13
+  },
+  {
+   "id": "run-app",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "rundll-user",
+   "expected": 100230,
+   "rule": 100230,
+   "level": 13
+  },
+  {
+   "id": "rundll-windows",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "wmi-encoded",
+   "expected": 100231,
+   "rule": 100231,
+   "level": 13
+  },
+  {
+   "id": "wmi-script",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "timestomp",
+   "expected": 100232,
+   "rule": 100232,
+   "level": 12
+  },
+  {
+   "id": "installer-date",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "powershell-beacon",
+   "expected": 100234,
+   "rule": 100234,
+   "level": 13
+  },
+  {
+   "id": "powershell-few-calls",
+   "expected": null,
+   "rule": 100233,
+   "level": 3
+  },
+  {
+   "id": "remote-copy",
+   "expected": 100235,
+   "rule": 100235,
+   "level": 12
+  },
+  {
+   "id": "remote-log",
+   "expected": null,
+   "rule": null,
+   "level": 0
+  },
+  {
+   "id": "mimikatz-script",
+   "expected": 100236,
+   "rule": 100236,
+   "level": 15
+  },
+  {
+   "id": "mimikatz-renamed",
+   "expected": 100237,
+   "rule": 100237,
+   "level": 15
   },
   {
    "id": "relay-admin",
