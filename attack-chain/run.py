@@ -27,6 +27,7 @@ RULES = [REPO / 'office-macro-detection/office-powershell.xml', HERE / 'rules/tu
          REPO / 'active-directory/rules/ad-attacks.xml']
 TESTS = [HERE / 'test-events.json', REPO / 'active-directory/test-events.json']
 HIGH = 12  # the level at which Wazuh sends an email in its default setup
+SLACK = 5  # seconds that the answer of a counting rule may move between two runs
 LOGS = {'sysmon': ('Microsoft-Windows-Sysmon', 'Microsoft-Windows-Sysmon/Operational', 4, '0x8000000000000000'),
         'powershell': ('Microsoft-Windows-PowerShell', 'Microsoft-Windows-PowerShell/Operational', 5, '0x0'),
         'security': ('Microsoft-Windows-Security-Auditing', 'Security', 0, '0x8020000000000000')}
@@ -36,12 +37,12 @@ def sha(path):
     return hashlib.sha256(Path(path).read_text(encoding='utf-8').encode()).hexdigest()
 
 
-def save(name, result, check, indent=1):
+def save(name, result, check, indent=1, same=lambda saved, new: saved == new):
     path = HERE / 'results' / name
     if check:
         saved = json.loads(path.read_text(encoding='utf-8'))
         saved.pop('date', None), result.pop('date', None)
-        if saved != json.loads(json.dumps(result)):
+        if not same(saved, json.loads(json.dumps(result))):
             sys.exit(f'The result differs from the saved {path.name}.')
         print(f'Same result as the saved {path.name}.')
         return
@@ -118,6 +119,22 @@ def alarm_list(lines, steps):
     return result
 
 
+def same_alarms(saved, new):
+    """Same alarms in both runs? A rule that counts answers at the 50th call, and which call that is moves a little from run to run.
+
+    Only the time of those alarms may differ, by a few seconds. Everything else has to be identical.
+    """
+    counting = {int(number) for path in RULES for number in re.findall(r'<rule id="(\d+)"[^>]*\sfrequency=', path.read_text(encoding='utf-8'))}
+
+    def rows(data):  # the time comes last, so alarms that are otherwise equal are compared in time order
+        return sorted([name, data['computers'][computer], level, rule, data['texts'][text], attack, step, seconds]
+                      for name in ('before', 'after') for seconds, computer, level, rule, text, attack, step in data[name])
+
+    a, b = rows(saved), rows(new)
+    return (saved['start'], saved['high'], len(a)) == (new['start'], new['high'], len(b)) and all(
+        x[:-1] == y[:-1] and abs(x[-1] - y[-1]) <= (SLACK if x[3] in counting else 0) for x, y in zip(a, b))
+
+
 def replay(day, path, check):
     plan = json.loads((HERE / day / 'steps.json').read_text(encoding='utf-8'))
     steps, sha256 = plan['steps'], plan['recording']['sha256']
@@ -165,7 +182,7 @@ def replay(day, path, check):
         print(f"{name:6} {result[name]['steps_high']} of {len(steps)} attack steps raise a high-priority alert")
     save(f'{day}.json', result, check)
     if day == 'day1':  # the picture on the front page and the playable version use these
-        save('day1-alarms.json', alarm_list(lines, steps), check, indent=None)
+        save('day1-alarms.json', alarm_list(lines, steps), check, indent=None, same=same_alarms)
 
 
 if __name__ == '__main__':
