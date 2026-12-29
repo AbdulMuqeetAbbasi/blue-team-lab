@@ -29,7 +29,9 @@ jobs:
         run: python3 attack-chain/run.py tests --check
       - name: Office macro rules
         run: python3 office-macro-detection/run_in_wazuh.py
-      - name: Coverage pages match the results
+      - name: AI analyst, safety check and case page (no AI needed)
+        run: python3 ai-analyst/check.py
+      - name: Coverage pages and pictures match the results
         run: python3 tools/report.py --check
 
   recordings:
