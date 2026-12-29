@@ -1,6 +1,6 @@
 """Pick the alarms the AI analyst is tested on: real ones from a recorded attack, half of them harmless.
 
-  python ai-analyst/alarms.py day1 FILE.zip     writes ai-analyst/alarms/day1.json (needs Docker)
+  python hearsay/alarms.py day1 FILE.zip     writes hearsay/alarms/day1.json (needs Docker)
 
 All alarms come from Wazuh's own rules, attack and harmless alike, so the wording of my rules cannot give the answer away.
 Each one gets the history an analyst would look up: how the program was started, and by what. At most three alarms share a rule and a

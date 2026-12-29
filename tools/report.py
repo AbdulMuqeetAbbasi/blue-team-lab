@@ -1,7 +1,7 @@
 """Write the coverage pages and the pictures from the saved results, so no number is typed by hand.
 
   python tools/report.py            writes coverage/README.md, coverage/navigator-layer.json, alerts.svg and attack.svg,
-                                    and the pictures in ai-analyst
+                                    and the pictures in hearsay
   python tools/report.py --check    only checks that they are up to date (GitHub Actions does this)
 """
 import json
@@ -119,7 +119,7 @@ def picture():
 if __name__ == '__main__':
     stale = []
     files = {'coverage/README.md': coverage(), 'coverage/navigator-layer.json': layer(), 'coverage/alerts.svg': picture(), 'coverage/attack.svg': moving()}
-    for name, text in (files | {f'ai-analyst/{name}': text for name, text in pictures().items()}).items():
+    for name, text in (files | {f'hearsay/{name}': text for name, text in pictures().items()}).items():
         path = REPO / name
         if '--check' in sys.argv:
             if not path.exists() or path.read_text(encoding='utf-8') != text:

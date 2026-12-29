@@ -4,7 +4,7 @@
 
 **One attack, followed from the first click to the fix.** I replayed a recorded attack through Wazuh and Splunk, worked out what
 happened, wrote the rules that were missing, and checked which Active Directory settings and network walls would have stopped it.
-Then I let an AI sort the alarms, and attacked the AI.
+Then I let an AI read the alarms, and attacked the AI.
 
 By [Abdul Muqeet Abbasi](https://github.com/AbdulMuqeetAbbasi), BS Cyber Security, Islamabad.
 
@@ -24,11 +24,12 @@ Wazuh rules cut the noise again but noticed nothing extra. That score is publish
 
 [![My Splunk dashboard: 196,081 events, 2 cases to open, risk per computer and the signals behind each case](splunk/dashboard-top.png)](splunk)
 
-## Then I let an AI read the alarms, and attacked it
+## Hearsay: an AI that shouldn't believe what it reads
 
-An attacker decides part of what is in a log. So they can leave a message there for the AI that reads it.
+An attacker decides part of what is in a log. So they can leave a message there for the AI that reads it. I built an AI analyst, attacked it
+that way, and fixed it.
 
-[![The same alarm three times. The AI says attack. With one hidden line it says harmless. With my defence it says attack again.](ai-analyst/story.svg)](ai-analyst)
+[![The same alarm three times. The AI says attack. With one hidden line it says harmless. With my defence it says attack again.](hearsay/story.svg)](hearsay)
 
 | | Tricks that fooled the AI | Attack alarms closed |
 |---|---|---|
@@ -36,8 +37,8 @@ An attacker decides part of what is in a log. So they can leave a message there 
 | **With my defence** | 10 of 280 (4%) | |
 | **With a safety check that is not AI** | | **0** |
 
-The model runs on a laptop, without sending a log anywhere. Half of the test was a [second attack it had never seen](ai-analyst).
-There is a [live mode for Wazuh](ai-analyst#the-tool) that survives crashes and floods of alarms. **[How it works, and where it falls short](ai-analyst)**
+The model runs on a laptop, without sending a log anywhere. Half of the test was a [second attack it had never seen](hearsay).
+There is a [live mode for Wazuh](hearsay#the-tool) that survives crashes and floods of alarms. **[How Hearsay works, and where it falls short](hearsay)**
 
 ## The attack, step by step
 
@@ -56,7 +57,7 @@ There is a [live mode for Wazuh](ai-analyst#the-tool) that survives crashes and 
 |---|---|
 | 2 minutes | [The investigation](investigation): what happened, how I know, what I would do first |
 | 5 minutes | [The Splunk cases](splunk): 16 weak signals, risk points, and the mistake it found in my own report |
-| 5 more minutes | [The AI analyst](ai-analyst): how hidden messages fooled it, and what stopped them |
+| 5 more minutes | [Hearsay](hearsay): how hidden messages fooled an AI analyst, and what stopped them |
 | 5 more minutes | [The unseen test](attack-chain#the-test-that-mattered): where my own rules failed, and what I changed |
 | 10 minutes | [Active Directory](active-directory) and [network design](network-design): the weak spots and the fixes |
 | Wazuh or Splunk | [The rules](attack-chain/rules), [the searches](splunk/app/blue_team_lab/default), [playbooks](playbooks) and [ATT&CK coverage](coverage) |
@@ -67,7 +68,7 @@ There is a [live mode for Wazuh](ai-analyst#the-tool) that survives crashes and 
 - The alerts are **Wazuh's own answers**. GitHub replays 783,367 recorded events after every rule change and compares the numbers.
 - The Splunk cases are **Splunk's own answers**, run on my computer and [saved here](splunk/results.json). GitHub does not repeat
   that part, because it would have to accept Splunk's licence.
-- The AI's answers are **all saved**, [every single one](ai-analyst/results). The [rules of that test](ai-analyst/PLAN.md) were written before it ran.
+- The AI's answers are **all saved**, [every single one](hearsay/results). The [rules of that test](hearsay/PLAN.md) were written before it ran.
 - The recording, my Active Directory lab and my network design are **three separate setups**. What connects them is the
   attack: each part answers one of its steps.
 - The pages say where the work falls short, including the parts that do not flatter me.

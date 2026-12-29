@@ -1,6 +1,6 @@
 """Does live mode hold up? No AI needed: a stand-in believes every lie and calls everything harmless, the worst case.
 
-  python ai-analyst/load_test.py [100000]     writes ai-analyst/results/load.json
+  python hearsay/load_test.py [100000]     writes hearsay/results/load.json
 
 1. Load:  many alarms at once, made from the real ones in alarms/, and as many program starts.
 2. Crash: the program is killed again and again while reading. The end result must be the same as without a crash.

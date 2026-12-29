@@ -1,6 +1,6 @@
 """Run the whole triage tool on every high alarm of a recorded attack and compare with the truth.
 
-  python ai-analyst/replay.py day1 FILE.zip [--count]     writes ai-analyst/results/day1-triage.json and the case page
+  python hearsay/replay.py day1 FILE.zip [--count]     writes hearsay/results/day1-triage.json and the case page
 
 alarms.py has to run first: it saves Wazuh's answers next to FILE.zip. --count only counts the questions and asks nothing.
 """

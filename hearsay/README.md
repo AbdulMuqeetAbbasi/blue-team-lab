@@ -1,7 +1,10 @@
-# Can an attacker talk an AI out of an alarm?
+# Hearsay
 
-Security teams are starting to let AI read their alarms. But an attacker decides part of what is in a log. So I built an AI analyst, attacked
-it through the logs, and then made it safe to use.
+**An AI analyst for Wazuh that doesn't believe everything it reads.**
+
+Hearsay is something you were told but can't prove, and a court usually won't accept it. Logs are full of it: the attacker writes part of every line.
+Security teams are starting to let AI read those lines. So I built an AI analyst, talked it out of real alarms through the logs, and then
+fixed it.
 
 [![The same alarm three times. The AI says attack. With one hidden line it says harmless. With my defence it says attack again.](story.svg)](results/day1.json)
 
@@ -117,9 +120,9 @@ You need Python, [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) (bu
 
 ```
 llama-server -m Qwen3.5-4B-Q4_K_M.gguf --host 127.0.0.1 --port 8081 -c 4096 -np 1 --offline
-python ai-analyst/triage.py alerts.json --archive archives.json --out cases
-python ai-analyst/live.py /var/ossec/logs/alerts/alerts.json --archive /var/ossec/logs/archives/archives.json --out cases
-python ai-analyst/triage.py decide cases 7 close "Checked with the user" --by "Your name"
+python hearsay/triage.py alerts.json --archive archives.json --out cases
+python hearsay/live.py /var/ossec/logs/alerts/alerts.json --archive /var/ossec/logs/archives/archives.json --out cases
+python hearsay/triage.py decide cases 7 close "Checked with the user" --by "Your name"
 ```
 
 The second line is for a finished file, the third for a running Wazuh with `<logall_json>yes</logall_json>` in its `ossec.conf`.

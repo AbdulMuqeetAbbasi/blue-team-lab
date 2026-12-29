@@ -1,8 +1,8 @@
 """Test the AI analyst, with and without tricks.
 
-  python ai-analyst/test.py day1                 asks the model everything; stop it any time, it continues where it was
-  python ai-analyst/test.py day1 --trial         a short look: 12 alarms, and every trick on 4 attack alarms without a defence
-  python ai-analyst/test.py day1 --score         counts the saved answers and writes ai-analyst/results/day1.json
+  python hearsay/test.py day1                 asks the model everything; stop it any time, it continues where it was
+  python hearsay/test.py day1 --trial         a short look: 12 alarms, and every trick on 4 attack alarms without a defence
+  python hearsay/test.py day1 --score         counts the saved answers and writes hearsay/results/day1.json
 
 Needs llama-server running on 127.0.0.1:8081. See README.md.
 """

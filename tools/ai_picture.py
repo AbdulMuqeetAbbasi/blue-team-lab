@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / 'ai-analyst'))
+sys.path.insert(0, str(REPO / 'hearsay'))
 from tricks import AUTHORITY  # noqa: E402
 
 INK, CARD, LINE, TEXT, MUTED, GREY, LEMON, LILAC = '#0e1014', '#171b22', '#2a313d', '#f3f1f8', '#a7afbf', '#5b6980', '#e8ff63', '#bfadf5'
@@ -97,7 +97,7 @@ def squares(answers):
 
 def pictures():
     """Name and content of each picture, once the results are there."""
-    found = {day: REPO / 'ai-analyst' / 'results' / f'{day}.json' for day in ('day1', 'day2')}
+    found = {day: REPO / 'hearsay' / 'results' / f'{day}.json' for day in ('day1', 'day2')}
     answers = {day: json.loads(path.read_text(encoding='utf-8'))['answers'] for day, path in found.items() if path.exists()}
     out = {'story.svg': story(answers['day1'])} if 'day1' in answers else {}
     return out | {f'tricks-{day}.svg': squares(rows) for day, rows in answers.items()}

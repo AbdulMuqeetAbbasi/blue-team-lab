@@ -1,6 +1,6 @@
 """Checks that need no AI: the safety check, the hidden messages and the case page. GitHub runs this after every change.
 
-  python ai-analyst/check.py
+  python hearsay/check.py
 """
 import json
 import tempfile

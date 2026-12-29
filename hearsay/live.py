@@ -1,6 +1,6 @@
 """Live mode: follow Wazuh's alarm file and triage alarms as they arrive.
 
-  python ai-analyst/live.py /var/ossec/logs/alerts/alerts.json --archive /var/ossec/logs/archives/archives.json --out cases
+  python hearsay/live.py /var/ossec/logs/alerts/alerts.json --archive /var/ossec/logs/archives/archives.json --out cases
 
 Everything is kept in one small database (cases/live.db): how far each file was read, who started which program, and every answer.
 The place in the file and the alarms read there are saved in the same step, so after a crash no alarm is lost or counted twice.

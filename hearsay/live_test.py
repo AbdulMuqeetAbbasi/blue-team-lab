@@ -1,6 +1,6 @@
 """Live mode against a running Wazuh server. Replays the first attack and follows Wazuh's own files while it writes them.
 
-  python ai-analyst/live_test.py FILE.zip     needs Docker and the results of replay.py day1; writes ai-analyst/results/live.json
+  python hearsay/live_test.py FILE.zip     needs Docker and the results of replay.py day1; writes hearsay/results/live.json
 
 The answers are the ones the AI already gave in replay.py, so no AI is needed. A kind of alarm that was not asked there fails the test.
 The cases must come out exactly as when the finished file is read at once.

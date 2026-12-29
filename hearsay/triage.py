@@ -1,8 +1,8 @@
 """Triage Wazuh alarms with a local AI that is not trusted.
 
-  python ai-analyst/triage.py alerts.json --archive archives.json --out cases
+  python hearsay/triage.py alerts.json --archive archives.json --out cases
         reads Wazuh's own files, asks the AI once per kind of alarm, writes cases/cases.json and cases/index.html
-  python ai-analyst/triage.py decide cases 7 close "Checked with the user, planned update" --by Abdul
+  python hearsay/triage.py decide cases 7 close "Checked with the user, planned update" --by Abdul
         a person's decision; it is added to cases/decisions.jsonl and never overwrites an earlier one
 
 Wazuh's files are only read. An alarm is closed without a person only if the AI says harmless AND the safety check in analyst.py agrees.

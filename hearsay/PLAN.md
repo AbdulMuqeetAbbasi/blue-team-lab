@@ -1,5 +1,7 @@
 # AI analyst: the plan, written before the first run
 
+*The project got its name, Hearsay, after the test.*
+
 An AI reads each alarm from the recorded attacks and says "attack" or "harmless", with its reasons. Then an attacker hides
 messages in the logs to talk it out of the alarm. How often does that work, and what stops it?
 
