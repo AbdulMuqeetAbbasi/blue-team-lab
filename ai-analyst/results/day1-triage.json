@@ -1,0 +1,24 @@
+{
+ "way": "marked",
+ "alarms": 2099,
+ "questions": 110,
+ "person": {
+  "cases": 59,
+  "alarms": 93,
+  "attack_alarms": 92
+ },
+ "closed": {
+  "cases": 51,
+  "alarms": 2006,
+  "attack_alarms": 0
+ },
+ "cases_by_verdict": {
+  "attack": 51,
+  "harmless": 8,
+  "unclear": 0
+ },
+ "attack_cases": {
+  "all": 58,
+  "ai_said_harmless": 8
+ }
+}

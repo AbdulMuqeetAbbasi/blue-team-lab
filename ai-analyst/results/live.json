@@ -1,0 +1,9 @@
+{
+ "events": 196081,
+ "high_alarms": 2099,
+ "read_live": 2099,
+ "first_alarm_read_while_wazuh_was_still_working": true,
+ "cases": 110,
+ "for_a_person": 59,
+ "same_as_reading_the_finished_file": true
+}

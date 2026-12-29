@@ -1,0 +1,12 @@
+{
+ "alarms": 100000,
+ "seconds": 29.6,
+ "alarms_a_second": 3374,
+ "questions": 111,
+ "attack_alarms_closed": 0,
+ "killed": 5,
+ "same_after_crash": true,
+ "flood_kinds": 3001,
+ "flood_asked": 500,
+ "attack_in_flood": "person"
+}

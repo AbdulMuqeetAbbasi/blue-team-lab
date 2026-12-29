@@ -20,12 +20,17 @@ NEED = ('EventID', 'UtcTime', 'EventTime', 'Hostname', 'Channel', 'RecordNumber'
 START = {'ProcessGuid': 'processGuid', 'ParentProcessGuid': 'parentProcessGuid', 'ProcessId': 'processId', 'Image': 'image', 'CommandLine': 'commandLine', 'User': 'user', 'ParentImage': 'parentImage', 'ParentCommandLine': 'parentCommandLine'}
 
 
+def escaped(value):
+    """As Wazuh writes it."""
+    return recording.text(value).replace('\\', '\\\\').replace('"', '\\"')
+
+
 def load(day, path):
     plan = json.loads((HERE.parent / 'attack-chain' / day / 'steps.json').read_text(encoding='utf-8'))
     events = [{name: e[name] for name in NEED if name in e} for e in recording.read(path, plan['recording']['sha256'])]
     attack, rename = run.attack_events(events, plan['steps'], plan['programs']), alarms.renamed(day, events)
     history = triage.History({'data': {'win': {'system': {'eventID': '1', 'computer': e['Hostname'], 'systemTime': recording.utc(e)},
-                                               'eventdata': {new: recording.text(e[old]) for old, new in START.items() if e.get(old) is not None}}}} for e in events if e['EventID'] == 1)
+                                               'eventdata': {new: escaped(e[old]) for old, new in START.items() if e.get(old) is not None}}}} for e in events if e['EventID'] == 1)
     alerts = [a for a in json.loads(Path(path).with_suffix('.alerts.json').read_text(encoding='utf-8')) if isinstance(a['data']['win'].get('eventdata'), dict)]
     found = []
     for alert in alerts:

@@ -31,6 +31,8 @@ jobs:
         run: python3 office-macro-detection/run_in_wazuh.py
       - name: AI analyst, safety check and case page (no AI needed)
         run: python3 ai-analyst/check.py
+      - name: AI analyst, 50,000 alarms, crashes and a flood
+        run: python3 ai-analyst/load_test.py 50000
       - name: Coverage pages and pictures match the results
         run: python3 tools/report.py --check
 
@@ -51,3 +53,6 @@ jobs:
         run: curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/attack.zip" "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["recording"]["url"])' "attack-chain/${{ matrix.day }}/steps.json")"
       - name: Replay it with and without the rules
         run: python3 attack-chain/run.py replay "${{ matrix.day }}" "$RUNNER_TEMP/attack.zip" --check
+      - name: AI analyst follows Wazuh live
+        if: matrix.day == 'day1'
+        run: python3 ai-analyst/live_test.py "$RUNNER_TEMP/attack.zip"

@@ -48,24 +48,35 @@ def lines(path):
 class History:
     """Who started a program, from Sysmon's "process created" events."""
 
-    def __init__(self, entries):
+    def __init__(self, entries=()):
         self.starts, self.numbers = {}, collections.defaultdict(list)
         for entry in entries:
-            system, data = windows(entry)
-            if system.get('eventID') == '1' and data.get('processGuid'):
-                self.starts[data['processGuid'].lower()] = data
-                self.numbers[system.get('computer'), data.get('processId')].append((system.get('systemTime', ''), data))
+            self.add(entry)
+
+    def add(self, entry):
+        system, data = windows(entry)
+        if system.get('eventID') == '1' and data.get('processGuid'):
+            self.keep(data['processGuid'].lower(), system.get('computer'), data.get('processId'), system.get('systemTime', '')[:23], data)
+
+    def keep(self, guid, computer, number, when, data):
+        self.starts[guid] = data
+        self.numbers[computer, number].append((when, data))
+
+    def by_guid(self, guid):
+        return self.starts.get((guid or '').lower())
+
+    def by_number(self, computer, number, until):
+        before = [data for when, data in self.numbers.get((computer, number), []) if when <= until]
+        return before[-1] if before else None
 
     def of(self, system, data):
         guid = data.get('sourceProcessGUID') or data.get('sourceProcessGuid') or data.get('processGuid')
-        start = self.starts.get((guid or '').lower())
-        if not guid:  # PowerShell's own log only has the process number
-            before = [d for when, d in self.numbers.get((system.get('computer'), system.get('processID')), []) if when[:23] <= system.get('systemTime', '')[:23]]
-            start = before[-1] if before else None
+        # PowerShell's own log only has the process number
+        start = self.by_guid(guid) if guid else self.by_number(system.get('computer'), system.get('processID'), system.get('systemTime', '')[:23])
         if not start:
             return {}
         found = {name: start.get(name) for name in ('image', 'commandLine', 'user', 'parentImage', 'parentCommandLine')}
-        parent = self.starts.get((start.get('parentProcessGuid') or '').lower())
+        parent = self.by_guid(start.get('parentProcessGuid'))
         if parent:
             found |= {'grandparentImage': parent.get('parentImage'), 'grandparentCommandLine': parent.get('parentCommandLine')}
         return {name: value for name, value in found.items() if value}
@@ -89,7 +100,7 @@ def read(alert, history, rename=str):
 
 def kind(alarm):
     """Alarms that differ only in random names and numbers are one question. Which rights were asked for still counts."""
-    fields = {name: value if ACCESS.match(value) else RANDOM.sub('*', value).lower() for name, value in alarm['fields'].items()}
+    fields = {name: value if ACCESS.match(value) else RANDOM.sub('*', value).lower().strip() for name, value in alarm['fields'].items()}
     return json.dumps([alarm['rule'], RANDOM.sub('*', alarm['title']).lower(), bool(alarm['too_long']), fields], sort_keys=True)
 
 
@@ -142,37 +153,50 @@ details.closed{border-color:#9ddac3}summary{cursor:pointer;overflow-wrap:anywher
 dt{color:#a7afbf}dd{margin:0;overflow-wrap:anywhere}em{font-style:normal;color:#e8ff63}'''
 
 
-def page(cases, seconds=None):
-    alarms, person = sum(c['count'] for c in cases), [c for c in cases if c['status'] == 'person']
-    closed = [c for c in cases if c['status'] == 'closed']
+def page(cases, waiting=None, decisions=()):
+    last = {d['case']: d for d in decisions}
+    reopened = {number for number, d in last.items() if d['decision'] == 'reopen'}
+    decided = [c for c in cases if c['case'] in last.keys() - reopened]
+    alarms, person = sum(c['count'] for c in cases), [c for c in cases if c['case'] in reopened or c['status'] == 'person' and c['case'] not in last]
+    closed = [c for c in cases if c['status'] == 'closed' and c['case'] not in last]
 
     def block(c):
         a = c['alarm']
+        d = last.get(c['case'])
+        since = c['count'] - d['count'] if d else 0
+        note = f"<p><b>{show({'close': 'Closed', 'attack': 'Confirmed as an attack', 'reopen': 'Reopened'}[d['decision']])} by {show(d['by'])}:</b> {show(d['reason'])}{f' ({since} new alarms since then)' if since else ''}</p>" if d else ''
         rows = ''.join(f'<dt>{show(name)}</dt><dd>{show(value)}</dd>' for name, value in a['fields'].items())
         return (f"<details class=\"{'closed' if c['status'] == 'closed' else show(c['verdict'])}\"><summary><b>Case {c['case']}</b> {show(a['title'])}<br><small>{c['count']} alarm{'s' * (c['count'] > 1)}, "
-                f"{show(', '.join(c['computers']))}, {show(c['first'].replace('T', ' '))}</small></summary><p><em>{show(c['why'])}</em></p><p>What the AI wrote: {show(c['reason'])}</p><dl>{rows}</dl></details>")
+                f"{show(', '.join(c['computers']))}, {show(c['first'].replace('T', ' '))}</small></summary>{note}<p><em>{show(c['why'])}</em></p><p>What the AI wrote: {show(c['reason'])}</p><dl>{rows}</dl></details>")
     return f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Alarms sorted by an AI that is not trusted</title><style>{STYLE}</style><main><h1>{len(person)} cases for a person</h1><p>A local AI read every kind of alarm. It can suggest, but only the safety check can close.</p>
+{'' if waiting is None else '<meta http-equiv="refresh" content="30">'}<title>Alarms sorted by an AI that is not trusted</title><style>{STYLE}</style><main><h1>{len(person)} cases for a person</h1><p>A local AI read every kind of alarm. It can suggest, but only the safety check can close.{f' Live, {waiting} kinds still wait for the AI.' if waiting is not None else ''}</p>
 <div class="n"><div><b>{alarms:,}</b>alarms from Wazuh</div><div><b>{len(cases)}</b>different kinds, one question each</div><div class="p"><b>{len(person)}</b>cases for a person</div><div><b>{sum(c['count'] for c in closed):,}</b>alarms closed, all can be reopened</div></div>
-<h2>For a person</h2>{''.join(map(block, person))}<h2>Closed: the AI and the safety check agree</h2>{''.join(map(block, closed))}</main></html>
+<h2>For a person</h2>{''.join(map(block, person))}{'<h2>Decided by a person</h2>' * bool(decided)}{''.join(map(block, decided))}<h2>Closed: the AI and the safety check agree</h2>{''.join(map(block, closed))}</main></html>
 '''
 
 
-def save(cases, out):
+def decisions(folder):
+    path = Path(folder) / 'decisions.jsonl'
+    return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()] if path.exists() else []
+
+
+def save(cases, out, waiting=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'cases.json').write_text(json.dumps(cases, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
-    (out / 'index.html').write_text(page(cases), encoding='utf-8', newline='\n')
+    (out / 'index.html').write_text(page(cases, waiting, decisions(out)), encoding='utf-8', newline='\n')
 
 
 def decide(folder, number, decision, reason, by):
     cases = json.loads((Path(folder) / 'cases.json').read_text(encoding='utf-8'))
-    if number not in {c['case'] for c in cases}:
+    case = next((c for c in cases if c['case'] == number), None)
+    if not case:
         sys.exit(f'There is no case {number}.')
     if not reason.strip() or not by.strip():
         sys.exit('A decision needs a reason and a name.')
     with (Path(folder) / 'decisions.jsonl').open('a', encoding='utf-8', newline='\n') as file:
-        file.write(json.dumps({'when': time.strftime('%Y-%m-%dT%H:%M:%S'), 'case': number, 'decision': decision, 'reason': reason, 'by': by}, ensure_ascii=False) + '\n')
+        file.write(json.dumps({'when': time.strftime('%Y-%m-%dT%H:%M:%S'), 'case': number, 'count': case['count'], 'decision': decision, 'reason': reason, 'by': by}, ensure_ascii=False) + '\n')
+    (Path(folder) / 'index.html').write_text(page(cases, None, decisions(folder)), encoding='utf-8', newline='\n')  # live mode writes its own a moment later
     print(f'Case {number}: {decision}, saved.')
 
 

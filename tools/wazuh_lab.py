@@ -100,8 +100,11 @@ def docker(*args, **options):
     return subprocess.run(['docker', *args], capture_output=True, text=True, encoding='utf-8', **options)
 
 
-def run(messages, rule_files, name=NAME):
-    """messages: an iterable of {'Message', 'Event'}. Returns (counts, alerts). Use another name to run two at once."""
+def run(messages, rule_files, name=NAME, before=None):
+    """messages: an iterable of {'Message', 'Event'}. Returns (counts, alerts). Use another name to run two at once.
+
+    before(name) is called when the container is ready and nothing was sent yet.
+    """
     started = docker('run', '-d', '--rm', '--name', name, '--network', 'none', '--memory', '1500m', '--cpus', '2',
                      '--entrypoint', 'sleep', IMAGE, '1500')
     if started.returncode:
@@ -116,6 +119,8 @@ def run(messages, rule_files, name=NAME):
             if copied.returncode:
                 sys.exit(copied.stderr)
             docker('exec', name, 'chown', 'wazuh:wazuh', target)
+        if before:
+            before(name)
         # Alerts go through a file: the pipe would fill up while events are still being sent.
         docker('exec', '-i', name, 'sh', '-c', 'cat > /tmp/send.py', input=INSIDE)
         work = subprocess.Popen(['docker', 'exec', '-i', name, 'sh', '-c', '/var/ossec/framework/python/bin/python3 /tmp/send.py > /tmp/out.jsonl'],

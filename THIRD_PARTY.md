@@ -28,3 +28,8 @@ Technique names and numbers are from [MITRE ATT&CK](https://attack.mitre.org), v
 this repository: `splunk/app` holds only my own searches and dashboard. Splunk has not reviewed or endorsed this work.
 
 **Wazuh** is open source software by [Wazuh, Inc.](https://wazuh.com) The tests use its official Docker image, unchanged.
+
+**The AI model** is [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) (Apache 2.0), in the
+[GGUF version by Unsloth](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF), run with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT).
+Neither is copied here. The idea for the test comes from [Poisoning the Watchtower](https://arxiv.org/abs/2605.24421) by Rohan Pandey and
+Archit Bhujang (2026).

