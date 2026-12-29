@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# Pages written by the tool, so GitHub names the languages I wrote in.
+hearsay/cases/** linguist-generated
